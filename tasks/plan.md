@@ -1,6 +1,6 @@
 # Roadmap: TrilhaJp3 (v1, módulo Projetos e demandas)
 
-Status: **aprovado; atualizado em 2026-11-30.** T0 a T13 em `main` (último: PR #18). Falta a T14 (produção). Base: `docs/SPEC.md` (aprovada), `docs/STATUS.md`.
+Status: **aprovado; atualizado em 2026-11-30.** T0 a T13 em `main` (último: PR #18). T14 em andamento: app publicado na Vercel desde 2026-11-16. Base: `docs/SPEC.md` (aprovada), `docs/STATUS.md`.
 Skills usadas para montar: `planning-and-task-breakdown`, `spec-driven-development`, `find-skills` (a busca no skills.sh falhou; nenhuma skill nova foi recomendada).
 Tarefas rastreadas em GitHub Issues (`docs/agents/issue-tracker.md`). Os issues só serão criados depois da aprovação.
 
@@ -134,15 +134,16 @@ Cada tarefa 🎨 repete a regra 1 (3 propostas, aprovação, revisor final). Cri
 **T13. Endurecimento e observabilidade** (M) — ✅ em `main` (PR #18), revisão em `docs/SEGURANCA.md`: revisão OWASP sem pendência crítica, cabeçalhos de segurança, logs estruturados, métricas RED, rotina de backup documentada (`security-and-hardening`, `observability-and-instrumentation`).
 **T14. Produção** (M): migração para Vercel Pro e Supabase Pro (D1 e D2) **antes de dado real**, deploy progressivo, rollback testado, domínio `trilhajp3.com` se aprovado (`shipping-and-launch`, `ci-cd-and-automation`).
 
-**Para publicar (T14), nesta ordem** (atualizado em 2026-11-30):
+**T14, estado em 2026-11-30** (conferido na Vercel; spec em `tasks/t14-spec.md`, branch `claude/t14-spec`):
 
-1. Pedro: decidir a hospedagem. Padrão do ADR 0001: Vercel Pro. Alternativas em avaliação de segurança: Cloudflare, Netlify, AWS Amplify. Trocar exige ADR novo e ajuste do id da requisição (`src/lib/request-id.ts` lê `x-vercel-id`).
-2. Pedro: contratar Supabase Pro e criar o projeto de produção (região São Paulo, `sa-east-1`). Ligar proteção de senha vazada (S3).
-3. Pedro: rodar o teste de restauração do banco e dos anexos (`docs/OPERACAO-BACKUP.md`). Pendente desde a T13.
-4. Claude: aplicar as migrações na produção; configurar Auth (cadastro fechado, senha mínima de 12); Pedro cria o usuário e Claude cria o vínculo `owner` (`docs/STATUS.md`, Pendências, item 4).
-5. Claude: variáveis de ambiente de produção (chave de serviço só no servidor), deploy de pré-visualização, E2E de fumaça contra ele.
-6. Claude e Pedro: promover para produção, testar o rollback uma vez, conferir cabeçalhos e logs no ar.
-7. Pedro: domínio `trilhajp3.com` (opcional para a v1) e Checkpoint 3 (fluxo completo com dado real).
+- Já publicado: `https://trilhajp3.vercel.app` (Hobby), produção = `main` (PR #18). Produção usa o Supabase `wbvucx…`; prévias e desenvolvimento usam o banco de teste. Só chaves públicas na Vercel.
+- Pendente:
+  1. Pedro: conferir se a proteção de deploy da Vercel bloqueia o endereço de produção para quem não tem login na Vercel.
+  2. Usuários novos: Pedro cria no painel do Supabase de produção; Claude cria o vínculo com a empresa. Decidir o papel antes (hoje só existe `owner`).
+  3. Spec de senha (`tasks/senha-spec.md`) aguardando aprovação; fatia 1 construída na branch.
+  4. Fatias 2 (limpeza), 4 (ensaio de rollback) e 5 (guia) da T14.
+  5. Antes de dado real: backup manual ou planos Pro (ADR 0001), proteção de senha vazada (S3), teste de restauração.
+- Cloudflare: avaliação de segurança opcional, numa prévia paralela, sem tirar a Vercel do ar.
 
 ### Checkpoint final
 
