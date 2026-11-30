@@ -81,6 +81,12 @@ test("sessão de recuperação: só a que veio do link do e-mail (amr do token a
   ).toBe(false);
   expect(isRecoverySession({ amr: ["recovery"] })).toBe(true);
   expect(isRecoverySession({ amr: ["password"] })).toBe(false);
+  // O POST /verify do Supabase Auth (o verifyOtp) emite a sessão com o método otp, no
+  // link de recuperação e no de convite (supabase/auth, internal/api/verify.go).
+  expect(isRecoverySession({ amr: [{ method: "otp", timestamp: 1 }] })).toBe(
+    true,
+  );
+  expect(isRecoverySession({ amr: ["invite"] })).toBe(true);
   expect(isRecoverySession({})).toBe(false);
   expect(isRecoverySession(undefined)).toBe(false);
 });

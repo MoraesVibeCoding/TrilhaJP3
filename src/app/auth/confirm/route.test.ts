@@ -27,6 +27,15 @@ test("link de recuperação válido vira sessão e abre a tela Nova senha", asyn
   expect(location(res)).toBe("/nova-senha");
 });
 
+test("link de convite (primeiro acesso) vira sessão e abre a tela Nova senha", async () => {
+  const res = await call(`?token_hash=${HASH}&type=invite`);
+  expect(auth.verifyOtp).toHaveBeenCalledWith({
+    type: "invite",
+    token_hash: HASH,
+  });
+  expect(location(res)).toBe("/nova-senha");
+});
+
 test("aceita o token do fluxo PKCE, com o prefixo pkce_", async () => {
   const res = await call(`?token_hash=pkce_${HASH}&type=recovery`);
   expect(location(res)).toBe("/nova-senha");

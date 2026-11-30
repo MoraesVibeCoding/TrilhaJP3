@@ -57,14 +57,18 @@ export function parseResetEmail(form: FormData) {
 }
 
 // O método de entrada vem do token assinado (getClaims), não de cookie que o navegador possa forjar.
+// O POST /verify do Supabase Auth (o verifyOtp) grava "otp" no link de recuperação e no de
+// convite. Aqui otp só nasce desses links: o login é só por senha (Magic Link fora do escopo).
+const LINK_METHODS = new Set(["otp", "recovery", "invite"]);
+
 // O supabase-js tipa o amr como lista de textos ou de objetos { method }: aceita os 2.
 export function isRecoverySession(
   claims:
     { amr?: (string | { method: string; timestamp?: number })[] } | undefined,
 ) {
   return (
-    claims?.amr?.some(
-      (a) => (typeof a === "string" ? a : a.method) === "recovery",
+    claims?.amr?.some((a) =>
+      LINK_METHODS.has(typeof a === "string" ? a : a.method),
     ) ?? false
   );
 }

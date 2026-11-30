@@ -31,6 +31,14 @@ Documentação oficial do Supabase consultada em 2026-11-24 (guia de autenticaç
 5. **Regras da senha:** mínimo de 12 caracteres, como o Auth já exige. A senha nova precisa ser igual nas 2 caixas e diferente da atual. Os erros aparecem ao lado do campo, sem apagar o que foi digitado.
 6. **Modelo de e-mail "Reset password" do Supabase:** troca `{{ .ConfirmationURL }}` pelo link do item 2. A troca é feita em produção e no banco de teste, pela Management API ou por você no painel.
 
+7. **Primeiro acesso por convite (acréscimo aprovado pelo Pedro em 2026-11-30, "de acordo"):**
+   - o admin convida pelo painel do Supabase (Authentication > Users > Invite user). Nenhuma senha é criada nem enviada;
+   - `/auth/confirm` aceita também `type=invite` e leva à tela Nova senha, com as mesmas regras do item 2;
+   - o modelo de e-mail "Invite user" passa a mandar `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=invite`, nos 2 bancos;
+   - depois de criar a senha, a pessoa entra normalmente;
+   - E2E: convite com link gerado pela API administrativa (`generateLink`, tipo `invite`), sem e-mail de verdade.
+8. **Sessão do link (achado de 2026-11-30):** na fonte do Supabase Auth (`internal/api/verify.go`), o `POST /verify`, chamado pelo `verifyOtp`, grava o método `otp` no `amr`, tanto na recuperação quanto no convite. A tela Nova senha aceita `otp`, `recovery` e `invite`. Isso é seguro aqui porque o login é só por senha: uma sessão `otp` só nasce de um link de e-mail. Se o Magic Link entrar um dia, esta regra precisa mudar. O E2E do item 7 confirma o comportamento contra o Auth de verdade.
+
 ## 2. Requisitos não funcionais
 
 1. **Segurança:**
@@ -48,7 +56,7 @@ Documentação oficial do Supabase consultada em 2026-11-24 (guia de autenticaç
 - Trocar o e-mail.
 - Segundo fator (MFA).
 - Magic Link para entrar. O login continua com senha; o modelo do Magic Link não muda.
-- Cadastro de usuários novos.
+- Cadastro público de usuários novos (o convite pelo admin está no item 7).
 
 ## 4. Testes e critérios de aceitação
 
