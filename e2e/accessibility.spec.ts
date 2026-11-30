@@ -1,4 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
+import { emailLink, newUser, removeUser } from "./auth-links";
 import { seed } from "./seed";
 import { expect, test, type Page } from "@playwright/test";
 
@@ -123,6 +124,16 @@ for (const theme of themes) {
       expect(await scan(page)).toEqual([]);
     });
 
+    test("Conta, com o erro aberto", async ({ page }) => {
+      await page.goto("/conta");
+      await page.getByLabel("Senha atual").fill("senha-errada-123");
+      await page.getByRole("button", { name: "Trocar senha" }).click();
+      await expect(
+        page.getByText("A senha precisa ter pelo menos 12 caracteres."),
+      ).toBeVisible();
+      expect(await scan(page)).toEqual([]);
+    });
+
     test.describe("sem login", () => {
       test.use({ storageState: { cookies: [], origins: [] } });
 
@@ -134,6 +145,30 @@ for (const theme of themes) {
         await page.getByRole("button", { name: "Entrar" }).click();
         await expect(page.locator("#login-error")).not.toBeEmpty();
         expect(await scan(page)).toEqual([]);
+      });
+
+      test("Esqueci a senha, com a resposta aberta", async ({ page }) => {
+        await page.goto("/entrar/esqueci");
+        await page.getByLabel("E-mail").fill("ninguem@example.test");
+        await page.getByRole("button", { name: "Enviar link" }).click();
+        await expect(page.getByRole("status")).not.toBeEmpty();
+        expect(await scan(page)).toEqual([]);
+      });
+
+      test("Nova senha, com o erro aberto", async ({ page }) => {
+        const user = await newUser();
+        try {
+          await page.goto((await emailLink("recovery", user.email)).path);
+          await page.getByLabel(/^Senha nova/).fill("curta");
+          await page.getByLabel("Repita a senha nova").fill("curta");
+          await page.getByRole("button", { name: "Salvar senha" }).click();
+          await expect(
+            page.getByText("A senha precisa ter pelo menos 12 caracteres."),
+          ).toBeVisible();
+          expect(await scan(page)).toEqual([]);
+        } finally {
+          await removeUser(user.id);
+        }
       });
     });
 

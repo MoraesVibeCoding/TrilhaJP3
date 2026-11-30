@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { LOGIN_PATH } from "@/lib/auth-redirect";
 import { isRecoverySession, parseNewPassword } from "@/lib/password";
 import { createClient } from "@/lib/supabase/server";
-import type { PasswordState } from "../conta/actions";
+import type { PasswordState } from "@/app/(app)/conta/actions";
 
 // Só a sessão aberta pelo link do e-mail troca sem a senha atual (tasks/senha-spec.md, item 3).
 export async function setNewPassword(

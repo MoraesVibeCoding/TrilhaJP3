@@ -24,6 +24,7 @@ Documentação oficial do Supabase consultada em 2026-11-24 (guia de autenticaç
    - um link vencido ou inválido volta para `/entrar`, com um aviso claro;
    - o redirecionamento só aceita caminho interno (`safeNext`, o mesmo do login).
 3. **Nova senha (sessão de recuperação):** a tela pede a senha nova 2 vezes. Ela não pede a senha atual, porque quem chegou pelo link do e-mail não a sabe. Depois de trocar, a pessoa vai para a Retomar com o aviso "Senha trocada".
+   - **Divergência a confirmar (achada em 2026-11-30, fatia 3):** o código da fatia 1 encerra a sessão do link depois de trocar e manda para `/entrar?senha=trocada` ("Senha trocada. Entre com a senha nova."), não para a Retomar. Motivo no código: a sessão do link trocaria a senha de novo, sem a atual, até vencer. Falta a decisão do Pedro.
 4. **Conta (logado):**
    - `/conta` mostra o e-mail e o formulário: senha atual, senha nova e confirmação;
    - o servidor confere a senha atual antes de trocar. A forma de conferir sai da documentação na fatia 1, e a preferência é o recurso nativo do Supabase de exigir a senha atual;
