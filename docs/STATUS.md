@@ -4,7 +4,7 @@ Atualizado em 2026-11-15 (T11 mesclada, PR #17; T13 construída na branch `claud
 
 ## Próxima ação
 
-Pedro: revisar a PR da T13 (endurecimento e observabilidade, branch `claude/t13-spec`, spec `tasks/t13-spec.md`, revisão em `docs/SEGURANCA.md`). Depois: rodar o teste de restauração do banco e dos anexos no seu computador (`docs/OPERACAO-BACKUP.md`) e seguir para a T14 (produção).
+Atualizado em 2026-11-30. App publicado em `https://trilhajp3.vercel.app` (Vercel Hobby, produção = `main`, banco `wbvucx…`). Banco de teste `trilhajp3-teste` (`xnozfv…`) reativado; o CI, as prévias e as sessões de nuvem passam a usar só ele (secrets do GitHub e variáveis do ambiente trocados pelo Pedro; o ambiente de nuvem não alcança mais o host de produção). Admin `owner` nos 2 bancos com o mesmo e-mail. Em andamento: spec de senha com primeiro acesso por convite (`tasks/senha-spec.md`, itens 7 e 8). Depois: limpar os restos E2E da produção (com confirmação do Pedro) e as fatias 2, 4 e 5 da T14.
 
 ## Conserto da janela (2026-11-04, PR #12)
 
