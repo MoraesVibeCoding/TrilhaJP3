@@ -1,6 +1,6 @@
 # Roadmap: TrilhaJp3 (v1, módulo Projetos e demandas)
 
-Status: **proposta, aguardando "DE ACORDO" do Pedro.** Base: `docs/SPEC.md` (aprovada), `docs/STATUS.md`, revisão de 2026-10-22.
+Status: **aprovado; atualizado em 2026-11-30.** T0 a T13 em `main` (último: PR #18). Falta a T14 (produção). Base: `docs/SPEC.md` (aprovada), `docs/STATUS.md`.
 Skills usadas para montar: `planning-and-task-breakdown`, `spec-driven-development`, `find-skills` (a busca no skills.sh falhou; nenhuma skill nova foi recomendada).
 Tarefas rastreadas em GitHub Issues (`docs/agents/issue-tracker.md`). Os issues só serão criados depois da aprovação.
 
@@ -116,11 +116,11 @@ Decisões aprovadas em 2026-10-22: proposta **B, mesa dividida**. Entrada padrã
 Depois da v1, sem depender de refazer nada: Por prioridade, Por prazo (precisa de data na demanda), Por etiqueta (precisa da T8).
 **T5b. 🎨 Demanda em página inteira** (S) — ✅ construída (2026-10-26), proposta A (três colunas), revisão final do `impeccable` aplicada: rota `/demandas/[id]` com link permanente; a janela tem o atalho "Abrir em página inteira" (aprovado, R1).
 **T6d. 🎨 Captura rápida** (S) — ✅ construída (2026-10-23), proposta B: botão "Nova demanda" e tecla `C` abrem uma janela de um campo, `Enter` cria, aviso de título parecido. Grava no banco desde a T5.
-**T7. Subtarefas, um nível** (S): segundo nível rejeitado por regra e por teste.
-**T8. 🎨 Etiquetas** (S): criar, aplicar, filtrar.
-**T9. 🎨 Comentários** (S): escapados contra XSS; só membros da empresa leem.
-**T10. Histórico por gatilhos** (M): todo evento gerado no banco; histórico só de leitura. Alto risco: `doubt-driven-development`.
-**T11. 🎨 Anexos** (M): tipos e 10 MB validados no servidor e no bucket; arquivo de outra empresa inacessível. Alto risco.
+**T7. Subtarefas, um nível** (S) — ✅ em `main` (PR #10): segundo nível rejeitado por regra e por teste.
+**T8. 🎨 Etiquetas** (S) — ✅ em `main` (PR #11): criar, aplicar, filtrar.
+**T9. 🎨 Comentários** (S) — ✅ em `main` (PRs #13 e #14): escapados contra XSS; só membros da empresa leem.
+**T10. Histórico por gatilhos** (M) — ✅ em `main` (PRs #15 e #16, fuso de São Paulo): todo evento gerado no banco; histórico só de leitura. Alto risco: `doubt-driven-development`.
+**T11. 🎨 Anexos** (M) — ✅ em `main` (PR #17): tipos e 10 MB validados no servidor e no bucket; arquivo de outra empresa inacessível. Alto risco.
 
 Cada tarefa 🎨 repete a regra 1 (3 propostas, aprovação, revisor final). Critérios de aceite detalhados vêm da `docs/SPEC.md`, seção 6, e são reafirmados no issue de cada tarefa.
 
@@ -131,8 +131,18 @@ Cada tarefa 🎨 repete a regra 1 (3 propostas, aprovação, revisor final). Cri
 ### Fase 4: Entrega
 
 **T12. 🎨 PWA** (S) — ✅ construída (2026-10-26), ícone A (Floresta): manifest e ícones do kit; instalável no computador, iPad (manual) e celular. Spec em `tasks/t12-spec.md`.
-**T13. Endurecimento e observabilidade** (M): revisão OWASP sem pendência crítica, cabeçalhos de segurança, logs estruturados, métricas RED, rotina de backup documentada (`security-and-hardening`, `observability-and-instrumentation`).
+**T13. Endurecimento e observabilidade** (M) — ✅ em `main` (PR #18), revisão em `docs/SEGURANCA.md`: revisão OWASP sem pendência crítica, cabeçalhos de segurança, logs estruturados, métricas RED, rotina de backup documentada (`security-and-hardening`, `observability-and-instrumentation`).
 **T14. Produção** (M): migração para Vercel Pro e Supabase Pro (D1 e D2) **antes de dado real**, deploy progressivo, rollback testado, domínio `trilhajp3.com` se aprovado (`shipping-and-launch`, `ci-cd-and-automation`).
+
+**Para publicar (T14), nesta ordem** (atualizado em 2026-11-30):
+
+1. Pedro: decidir a hospedagem. Padrão do ADR 0001: Vercel Pro. Alternativas em avaliação de segurança: Cloudflare, Netlify, AWS Amplify. Trocar exige ADR novo e ajuste do id da requisição (`src/lib/request-id.ts` lê `x-vercel-id`).
+2. Pedro: contratar Supabase Pro e criar o projeto de produção (região São Paulo, `sa-east-1`). Ligar proteção de senha vazada (S3).
+3. Pedro: rodar o teste de restauração do banco e dos anexos (`docs/OPERACAO-BACKUP.md`). Pendente desde a T13.
+4. Claude: aplicar as migrações na produção; configurar Auth (cadastro fechado, senha mínima de 12); Pedro cria o usuário e Claude cria o vínculo `owner` (`docs/STATUS.md`, Pendências, item 4).
+5. Claude: variáveis de ambiente de produção (chave de serviço só no servidor), deploy de pré-visualização, E2E de fumaça contra ele.
+6. Claude e Pedro: promover para produção, testar o rollback uma vez, conferir cabeçalhos e logs no ar.
+7. Pedro: domínio `trilhajp3.com` (opcional para a v1) e Checkpoint 3 (fluxo completo com dado real).
 
 ### Checkpoint final
 
