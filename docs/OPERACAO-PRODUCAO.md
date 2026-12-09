@@ -1,16 +1,17 @@
 # Operação em produção — Trilha JP3
 
-Atualizado em 2026-12-09. Base: `tasks/t14-spec.md`, ADR 0001, `docs/OPERACAO-BACKUP.md`, `docs/SEGURANCA.md`.
+Atualizado em 2026-12-09. Base: `tasks/t14-spec.md`, ADR 0001, `docs/OPERACAO-BACKUP.md`, `docs/SEGURANCA.md`, conferência da seção 4.6 da `docs/SPEC.md`.
 
 ## Estado atual
 
 | Item | Situação |
 |---|---|
 | App | `https://trilhajp3.vercel.app` (Vercel Hobby, `main`) |
+| Deploy de produção (A) | `dpl_HKjVuaBtqbwMXWzJjHbFc3E6EJnw` (`eaa7b70`, candidato a Instant Rollback) |
 | Banco de produção | projeto promovido `wbvucx…` (Free até o Pro) |
-| Banco de teste / CI | `trilhajp3-teste` (`xnozfv…`); **em 2026-12-09 estava pausado** (DNS ENOTFOUND) — reativar no painel antes de confiar no CI |
+| Banco de teste / CI | `trilhajp3-teste` (`xnozfv…`); **em 2026-12-09 pausado** (DNS ENOTFOUND) |
 | Domínio próprio | fora do escopo da T14 por enquanto (`trilhajp3.com` depois) |
-| Dado real | só depois de Vercel Pro + Supabase Pro (ADR 0001), salvo o risco aceito pelo Pedro em 2026-11-16 na fatia “hoje com proteção mínima” |
+| Dado real | só depois de Vercel Pro + Supabase Pro (ADR 0001), salvo o risco aceito pelo Pedro em 2026-11-16 |
 
 ## Deploy e prévia
 
@@ -23,9 +24,9 @@ Atualizado em 2026-12-09. Base: `tasks/t14-spec.md`, ADR 0001, `docs/OPERACAO-BA
 
 No Hobby, o Instant Rollback volta só ao deploy de produção **anterior**.
 
-Ensaio previsto na T14 (fatia 4), ainda pendente:
+Ensaio previsto na T14 (fatia 4), ainda pendente — ponto A já anotado acima:
 
-1. Anotar o id do deploy A (produção atual).
+1. Anotar o id do deploy A (produção atual) — feito em 2026-12-09.
 2. Publicar um commit B só de documentação.
 3. Instant Rollback para A; conferir resposta HTTP, id do deploy e que o banco não mudou.
 4. Promover B de novo.
@@ -33,11 +34,11 @@ Ensaio previsto na T14 (fatia 4), ainda pendente:
 
 ## Migração de banco em duas etapas
 
-Mudanças destrutivas no esquema: primeiro adicionar (compatível com o app antigo), deploy do app, depois remover o que sobrou. Assim o rollback do app não quebra o banco. Comando: `npm run db:migrate` (Management API); reversão com `--rollback <versão>` quando existir arquivo em `supabase/rollbacks/`.
+Mudanças destrutivas no esquema: primeiro adicionar (compatível com o app antigo), deploy do app, depois remover o que sobrou. Comando: `npm run db:migrate`; reversão com `--rollback <versão>` quando existir arquivo em `supabase/rollbacks/`.
 
-## Limpeza dos restos de teste (fatia 2 — pendente)
+## Limpeza dos restos de teste (fatia 2)
 
-Script ainda não existe (`scripts/cleanup-test-data.mjs` na spec). Quando existir:
+Script: `npm run cleanup:test-data` (lista) e `npm run cleanup:test-data -- --apply` (pede `apagar`). Entra pela PR #20 (`cursor/t14-cleanup-test-data-b2ce`); nesta PR de senha o guia já aponta para o comando.
 
 1. Backup manual do banco e dos anexos (`docs/OPERACAO-BACKUP.md`).
 2. Rodar a listagem (sem apagar).
@@ -53,12 +54,20 @@ Script ainda não existe (`scripts/cleanup-test-data.mjs` na spec). Quando exist
 2. Ligar proteção contra senha vazada (S3 em `docs/SEGURANCA.md`; exige Supabase Pro).
 3. Conferir backup diário do Pro.
 4. Rodar o teste de restauração do banco e dos anexos no computador do Pedro.
-5. Aplicar os modelos de e-mail em `supabase/templates/` (recovery e invite) nos dois projetos Auth — fatia 4 da spec de senha.
-6. Trocar qualquer senha temporária pela página Conta (`/conta`), depois do merge da PR de senha.
+5. Aplicar os modelos de e-mail em `supabase/templates/` (recovery e invite) nos dois projetos Auth — fatia 4 da spec de senha (após Pro).
+6. Trocar qualquer senha temporária pela página Conta (`/conta`), depois do merge desta PR de senha.
+7. Considerar Observability Plus se o RED por rota for necessário sem upgrade de plano completo (ver `docs/SPEC.md` §4.6).
 
-## Métricas e logs
+## Métricas e logs (conferido 2026-12-09)
 
-Logs JSON com `x-request-id` saem da T13. Na fatia 4 da T14, conferir no painel da Vercel (Hobby) quais métricas de taxa, erros e duração aparecem sem Observability Plus, e se as linhas JSON surgem nos runtime logs. Registrar o resultado na seção 4.6 da `docs/SPEC.md`.
+| Capacidade | Hobby sem Observability Plus |
+|---|---|
+| Runtime logs | Retenção **1 h**; JSON com `requestId` só quando a função emite `log` |
+| Erros agregados | API `get_runtime_errors` disponível |
+| RED (taxa/erros/duração por rota) | **Não** via API de métricas — exige Observability Plus |
+| Web Analytics | Desligado neste projeto |
+
+Detalhe e fontes: `docs/SPEC.md` seção 4.6.
 
 ## Incidentes comuns
 
@@ -67,12 +76,10 @@ Logs JSON com `x-request-id` saem da T13. Na fatia 4 da T14, conferir no painel 
 | CI `db` com `ENOTFOUND` no host `*.supabase.co` | Restore/Unpause do projeto de teste Free; depois re-run do workflow |
 | Prévia escrevendo em produção | Conferir variáveis da prévia — devem ser do teste |
 | App sem CSP / build falha sem URL | `NEXT_PUBLIC_SUPABASE_URL` obrigatória (CSP usa o host) |
-| “Esqueci a senha” não abre o app | Modelos de e-mail ainda no padrão do Supabase até o Pro; usar Conta se logado |
 
 ## Pendências da T14 (2026-12-09)
 
 1. Reativar `trilhajp3-teste` e deixar o CI verde.
-2. Fatia 2: script de limpeza + confirmação do Pedro.
-3. Fatia 4: ensaio de rollback + métricas/logs.
-4. Completar este guia com ids do ensaio de rollback.
-5. Planos Pro, domínio e modelos de e-mail (decisões do Pedro).
+2. Confirmação do Pedro para `--apply` da limpeza na produção (após backup).
+3. Ensaio de rollback A → B → A (A já registrado).
+4. Planos Pro, domínio, modelos de e-mail e (se quiser RED completo) Observability Plus.
