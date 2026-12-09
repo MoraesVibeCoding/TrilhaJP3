@@ -96,10 +96,12 @@ Detalhe e fontes: `docs/SPEC.md` seção 4.6.
 
 ## Domínio `trilhajp3.com` (quando decidir)
 
-Fora do escopo obrigatório da T14 atual; passos quando for a hora (Vercel + DNS):
+Fora do escopo obrigatório da T14 atual. Conferido em **2026-12-09** via Vercel Domains API: **disponível**; registro 1 ano ≈ **US$ 11,90** (renovação/transferência no mesmo valor — revalidar no dia da compra).
 
-1. Domínios na Vercel do projeto `trilhajp3` → adicionar `trilhajp3.com` (e `www` se quiser).
-2. No registrador, apontar os registros que a Vercel mostrar (A/ALIAS/CNAME).
+Passos quando for a hora (Vercel + DNS):
+
+1. Domínios na Vercel do projeto `trilhajp3` → comprar/adicionar `trilhajp3.com` (e `www` se quiser).
+2. No registrador (se comprar fora), apontar os registros que a Vercel mostrar (A/ALIAS/CNAME).
 3. Atualizar Site URL e redirect allow list do Auth (produção) para o domínio novo.
 4. Conferir HTTPS e login em `/entrar` no domínio próprio.
 5. Manter `*.vercel.app` como fallback até validar.
