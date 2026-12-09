@@ -83,7 +83,7 @@ Detalhe e fontes: `docs/SPEC.md` seção 4.6.
 
 | Sintoma | Ação |
 |---|---|
-| CI `db` com `ENOTFOUND` no host `*.supabase.co` | Restore/Unpause do projeto de teste Free; depois re-run do workflow |
+| CI `db` com `ENOTFOUND` no host `*.supabase.co` | Restore no painel **ou** `npm run db:restore-project` (PR #20) com URL+`SUPABASE_ACCESS_TOKEN` do teste; depois re-run |
 | Prévia escrevendo em produção | Conferir variáveis da prévia — devem ser do teste |
 | App sem CSP / build falha sem URL | `NEXT_PUBLIC_SUPABASE_URL` obrigatória (CSP usa o host) |
 
