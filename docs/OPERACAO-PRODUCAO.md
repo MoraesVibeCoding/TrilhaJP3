@@ -10,7 +10,7 @@ Atualizado em 2026-12-09. Base: `tasks/t14-spec.md`, ADR 0001, `docs/OPERACAO-BA
 | Deploy de produção (A) | `dpl_HKjVuaBtqbwMXWzJjHbFc3E6EJnw` (`eaa7b70`, candidato a Instant Rollback) |
 | Banco de produção | projeto promovido `wbvucx…` (Free até o Pro) |
 | Banco de teste / CI | `trilhajp3-teste` (`xnozfv…`); **em 2026-12-09 pausado** (DNS ENOTFOUND) |
-| Domínio próprio | fora do escopo da T14 por enquanto (`trilhajp3.com` depois) |
+| Domínio próprio | `trilhajp3.com` — fora do merge atual; checklist abaixo quando o Pedro decidir |
 | Dado real | só depois de Vercel Pro + Supabase Pro (ADR 0001), salvo o risco aceito pelo Pedro em 2026-11-16 |
 
 ## Deploy e prévia
@@ -87,9 +87,19 @@ Detalhe e fontes: `docs/SPEC.md` seção 4.6.
 | Prévia escrevendo em produção | Conferir variáveis da prévia — devem ser do teste |
 | App sem CSP / build falha sem URL | `NEXT_PUBLIC_SUPABASE_URL` obrigatória (CSP usa o host) |
 
+## Domínio `trilhajp3.com` (quando decidir)
+
+Fora do escopo obrigatório da T14 atual; passos quando for a hora (Vercel + DNS):
+
+1. Domínios na Vercel do projeto `trilhajp3` → adicionar `trilhajp3.com` (e `www` se quiser).
+2. No registrador, apontar os registros que a Vercel mostrar (A/ALIAS/CNAME).
+3. Atualizar Site URL e redirect allow list do Auth (produção) para o domínio novo.
+4. Conferir HTTPS e login em `/entrar` no domínio próprio.
+5. Manter `*.vercel.app` como fallback até validar.
+
 ## Pendências da T14 (2026-12-09)
 
-1. Reativar `trilhajp3-teste` e deixar o CI verde.
+1. Reativar `trilhajp3-teste` e deixar o CI verde (`db:restore-project` ou Resume).
 2. Confirmação do Pedro para `--apply` da limpeza na produção (após backup).
 3. Ensaio de rollback A → B → A (A já registrado).
-4. Planos Pro, domínio, modelos de e-mail e (se quiser RED completo) Observability Plus.
+4. Planos Pro, domínio (acima), modelos de e-mail e (se quiser RED completo) Observability Plus.
