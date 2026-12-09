@@ -50,7 +50,9 @@ test("applyAuthTemplates envia Bearer e o patch; falha com mensagem da API", asy
         ok: true,
         status: 200,
         async json() {
-          return { mailer_subjects_recovery: "Crie uma senha nova no TrilhaJp3" };
+          return {
+            mailer_subjects_recovery: "Crie uma senha nova no TrilhaJp3",
+          };
         },
       };
     },
