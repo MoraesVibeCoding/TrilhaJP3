@@ -90,7 +90,7 @@ Detalhe e fontes: `docs/SPEC.md` seção 4.6.
 
 | Sintoma | Ação |
 |---|---|
-| CI `db` com `ENOTFOUND` no host `*.supabase.co` | Restore no painel **ou** `npm run db:restore-project` com `NEXT_PUBLIC_SUPABASE_URL` + `SUPABASE_ACCESS_TOKEN` do teste (`POST /v1/projects/{ref}/restore`); depois re-run do workflow |
+| CI `db` com `ENOTFOUND` no host `*.supabase.co` | 1) Cadastre o secret `SUPABASE_ACCESS_TOKEN` (sbp_…) no GitHub Actions (uma vez). 2) Actions → **Restore test project** → Run workflow. Alternativas: Resume no painel Supabase, ou `npm run db:restore-project` local. Depois re-run do CI |
 | Prévia escrevendo em produção | Conferir variáveis da prévia — devem ser do teste |
 | App sem CSP / build falha sem URL | `NEXT_PUBLIC_SUPABASE_URL` obrigatória (CSP usa o host) |
 
