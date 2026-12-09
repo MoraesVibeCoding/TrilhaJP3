@@ -1,12 +1,12 @@
 # STATUS — TrilhaJp3
 
-Atualizado em 2026-12-09 (fatia 5 da senha: STATUS + PR da branch `claude/loving-ride-dkqizx`). Leia junto com `docs/SPEC.md` (aprovada, "DE ACORDO" do Pedro).
+Atualizado em 2026-12-09 (Next.js 16.5.1 security nas PRs #19 e #20; fatia 5 da senha + T14 parcial). Leia junto com `docs/SPEC.md` (aprovada, "DE ACORDO" do Pedro).
 
 ## Próxima ação
 
-Pedro: revisar e mesclar a PR de senha/Conta/convite (`claude/loving-ride-dkqizx` → `main`). Depois do merge, trocar a senha temporária pela página Conta em produção. Em seguida, com confirmação explícita: limpar restos E2E da produção e seguir as fatias restantes da T14 (Pro Vercel/Supabase, domínio, modelos de e-mail da fatia 4). Sem dado real da empresa antes do upgrade de planos (D1/D2).
+Pedro: **Restore** do Supabase Free de teste (`xnozfv…`) — painel ou `npm run db:restore-project` — para o job `db` passar. Depois revisar e mesclar, nesta ordem: PR #19 (senha/Conta) e PR #20 (cleanup T14). Pós-merge: trocar a senha temporária pela Conta em produção; com confirmação explícita, limpar restos E2E; seguir Pro Vercel/Supabase, domínio e modelos de e-mail (fatia 4). Sem dado real da empresa antes do upgrade de planos (D1/D2).
 
-Contexto de 2026-11-30 (ainda válido): app em `https://trilhajp3.vercel.app` (Vercel Hobby, produção = `main`, banco `wbvucx…`). Banco de teste `trilhajp3-teste` (`xnozfv…`); CI, prévias e sessões de nuvem usam só ele. **Em 2026-12-09 o host de teste voltou a falhar com ENOTFOUND (projeto Free pausado de novo)** — o job `db` da PR #19 falhou por isso; Restore no painel antes do re-run. Admin `owner` nos 2 bancos com o mesmo e-mail. Spec de senha (`tasks/senha-spec.md`): fatias 1 a 3 e 5 nesta PR; fatia 4 (modelos de e-mail) adiada até Supabase Pro (arquivos em `supabase/templates/`). Até o upgrade, "Esqueci a senha" e o convite por e-mail real não fecham o fluxo; a Conta e os E2E com `generateLink` funcionam. Rascunho de operação: `docs/OPERACAO-PRODUCAO.md` (T14 fatia 5 parcial).
+Contexto de 2026-11-30 (ainda válido): app em `https://trilhajp3.vercel.app` (Vercel Hobby, produção = `main`, banco `wbvucx…`). Banco de teste `trilhajp3-teste` (`xnozfv…`); CI, prévias e sessões de nuvem usam só ele. **Em 2026-12-09 o host de teste falha com ENOTFOUND (Free pausado)** — Restore antes do re-run do CI. Dependências: Next.js **16.5.1** (`next upgrade --agent=security`; `npm audit` 0 high+). Spec de senha (`tasks/senha-spec.md`): fatias 1 a 3 e 5 na PR #19; fatia 4 adiada até Supabase Pro (`supabase/templates/`). T14 parcial na PR #20 (`cleanup:test-data`, `db:restore-project`, SPEC §4.6). Operação: `docs/OPERACAO-PRODUCAO.md`.
 
 ## Conserto da janela (2026-11-04, PR #12)
 
@@ -66,8 +66,9 @@ TrilhaJp3 é o sistema de gestão da empresa (Moraes Coding). A v1 é o módulo 
 | Anexos (T11) | Pronto, em `main` (PR #17) |
 | PWA (T12) | Pronto, em `main` (PR #1) |
 | Endurecimento (T13) | Pronto, em `main` (PR #18) |
-| Senha / Conta / convite | Fatias 1–3 e 5 na branch `claude/loving-ride-dkqizx` (PR 2026-12-09); fatia 4 adiada (Supabase Pro) |
-| T14 produção | Parcial: app no ar em Hobby; faltam limpeza E2E (com confirmação), Pro, domínio e e-mail |
+| Senha / Conta / convite | Fatias 1–3 e 5 na PR #19 (`claude/loving-ride-dkqizx`); fatia 4 adiada (Supabase Pro) |
+| T14 produção | Parcial na PR #20 (`cleanup:test-data`, restore, métricas); faltam limpeza E2E em prod (confirmação), Pro, domínio e e-mail |
+| Next.js | 16.5.1 nas PRs #19/#20 (upgrade de segurança; audit limpo) |
 
 Comandos: `npm run db:migrate` (aplica `supabase/migrations/` pela Management API; `--rollback <versão>` reverte), `npm run test:db`, `npm test`, `npm run test:e2e`, `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run build`.
 
