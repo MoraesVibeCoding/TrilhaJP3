@@ -115,3 +115,17 @@ unset SUPABASE_SERVICE_ROLE_KEY
 ```
 
 Só entra na lista o arquivo sem registro criado há mais de 24 horas: um envio em andamento não é apagado. Com `--apply`, nada sai sem você digitar `apagar`, e a remoção é **definitiva**. Faça o backup dos anexos antes.
+
+## Limpeza dos restos de teste (T14)
+
+Depois do backup do banco e dos anexos, e só com confirmação explícita do Pedro na produção:
+
+```bash
+export NEXT_PUBLIC_SUPABASE_URL='https://[REF].supabase.co'
+export SUPABASE_SERVICE_ROLE_KEY='[chave de serviço]'
+npm run cleanup:test-data              # só lista
+npm run cleanup:test-data -- --apply   # lista e pede que você digite "apagar"
+unset SUPABASE_SERVICE_ROLE_KEY
+```
+
+Alvo: usuários `@example.test`, empresas que não são a Moraes Coding (id `5d35ad87-…`) e os anexos dessas empresas. A Moraes Coding e o dono real ficam. Remoção **definitiva**.

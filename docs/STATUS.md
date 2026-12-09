@@ -4,9 +4,9 @@ Atualizado em 2026-12-14 (Free `trilhajp3-teste` restaurado via Management API; 
 
 ## Próxima ação
 
-Agente: CI verde e merge nesta ordem — PR #19 (senha/Conta) → PR #20 (cleanup T14). Free de teste [`trilhajp3-teste`](https://supabase.com/dashboard/project/xnozfvvpsbadsnzeddkj) restaurado em **2026-12-14 ~21:53 America/Sao_Paulo** (`ACTIVE_HEALTHY`, DNS `db.xnozfvvpsbadsnzeddkj.supabase.co` ok). Pós-merge: trocar a senha temporária pela Conta em produção; com confirmação explícita, limpar restos E2E; seguir Pro Vercel/Supabase, domínio e modelos de e-mail (fatia 4). Sem dado real da empresa antes do upgrade de planos (D1/D2).
+Agente: CI verde e merge nesta ordem — PR #19 (senha/Conta) → PR #20 (cleanup T14, empilhada). Free de teste [`trilhajp3-teste`](https://supabase.com/dashboard/project/xnozfvvpsbadsnzeddkj) restaurado em **2026-12-14 ~21:53 America/Sao_Paulo** (`ACTIVE_HEALTHY`, DNS `db.xnozfvvpsbadsnzeddkj.supabase.co` ok). Pós-merge: trocar a senha temporária pela Conta em produção; com confirmação explícita, limpar restos E2E (`npm run cleanup:test-data`); seguir Pro Vercel/Supabase, domínio e modelos de e-mail (fatia 4). Sem dado real da empresa antes do upgrade de planos (D1/D2).
 
-Contexto: app em `https://trilhajp3.vercel.app` (Vercel Hobby, produção = `main`, banco `wbvucx…`). Banco de teste `trilhajp3-teste` (`xnozfv…`); CI, prévias e sessões de nuvem usam só ele. Dependências: Next.js **16.5.1** (`next upgrade --agent=security`; `npm audit` 0 high+). Spec de senha (`tasks/senha-spec.md`): fatias 1 a 3 e 5 na PR #19; fatia 4 adiada até Supabase Pro (`supabase/templates/`). T14 parcial na PR #20 (`cleanup:test-data`, `db:restore-project`, SPEC §4.6). Operação: `docs/OPERACAO-PRODUCAO.md`.
+Contexto: app em `https://trilhajp3.vercel.app` (Vercel Hobby, produção = `main`, banco `wbvucx…`). Banco de teste `trilhajp3-teste` (`xnozfv…`); CI, prévias e sessões de nuvem usam só ele. Dependências: Next.js **16.5.1** (`next upgrade --agent=security`; `npm audit` 0 high+). Spec de senha (`tasks/senha-spec.md`): fatias 1 a 3 e 5 na PR #19; fatia 4 adiada até Supabase Pro (`supabase/templates/`). T14 parcial na PR #20 (`cleanup:test-data` nesta branch; `db:restore-project` e SPEC §4.6 já na #19). Operação: `docs/OPERACAO-PRODUCAO.md`.
 
 ## Conserto da janela (2026-11-04, PR #12)
 
