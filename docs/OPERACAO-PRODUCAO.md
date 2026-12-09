@@ -54,9 +54,19 @@ Script: `npm run cleanup:test-data` (lista) e `npm run cleanup:test-data -- --ap
 2. Ligar proteção contra senha vazada (S3 em `docs/SEGURANCA.md`; exige Supabase Pro).
 3. Conferir backup diário do Pro.
 4. Rodar o teste de restauração do banco e dos anexos no computador do Pedro.
-5. Aplicar os modelos de e-mail em `supabase/templates/` (recovery e invite) nos dois projetos Auth — fatia 4 da spec de senha (após Pro).
+5. Aplicar os modelos de e-mail (abaixo) nos dois projetos Auth — fatia 4 da spec de senha (após Supabase Pro).
 6. Trocar qualquer senha temporária pela página Conta (`/conta`), depois do merge desta PR de senha.
 7. Considerar Observability Plus se o RED por rota for necessário sem upgrade de plano completo (ver `docs/SPEC.md` §4.6).
+
+## Modelos de e-mail (após Supabase Pro)
+
+Arquivos prontos em `supabase/templates/` (`recovery.html`, `invite.html`). Fonte: [Email templates](https://supabase.com/docs/guides/auth/auth-email-templates) (Management API `PATCH /v1/projects/{ref}/config/auth`).
+
+1. Nos **dois** projetos (produção `wbvucx…` e teste `xnozfv…`), Auth → Email Templates (ou API com `SUPABASE_ACCESS_TOKEN`).
+2. **Reset password:** assunto `Crie uma senha nova no TrilhaJp3`; corpo = conteúdo de `recovery.html` (usa `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery`).
+3. **Invite user:** assunto conforme o template de convite; corpo = `invite.html` (`type=invite`).
+4. Conferir Site URL e redirect allow list apontando para o app (`https://trilhajp3.vercel.app` na produção; URL de prévia/teste no projeto de teste).
+5. Só depois disso o fluxo real de "Esqueci a senha" / convite por e-mail fecha ponta a ponta (até lá, Conta logada e E2E com `generateLink`).
 
 ## Métricas e logs (conferido 2026-12-09)
 
