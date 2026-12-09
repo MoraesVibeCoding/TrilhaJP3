@@ -110,7 +110,7 @@ O app publicado na Vercel, com o banco de produção limpo e um rollback que já
 2. Script de limpeza com teste e limpeza da produção, com a sua confirmação. Cerca de 50 min.
 3. Deploy na Vercel e conferência. Cerca de 40 min, mais o tempo da importação ou da autorização.
 4. Ensaio de rollback, métricas e logs. Cerca de 30 min.
-5. `docs/OPERACAO-PRODUCAO.md`, `docs/STATUS.md`, `docs/SPEC.md` e a PR. Cerca de 25 min.
+5. `docs/OPERACAO-PRODUCAO.md`, `docs/STATUS.md`, `docs/SPEC.md` e a PR. Cerca de 25 min. **Parcial em 2026-12-09:** `docs/OPERACAO-PRODUCAO.md` criado com o estado atual e as pendências; falta o ensaio de rollback (fatia 4) e o fechamento após a limpeza.
 
 Total estimado: cerca de 3 horas, mais as etapas que dependem de você.
 

@@ -6,7 +6,7 @@ Atualizado em 2026-12-09 (fatia 5 da senha: STATUS + PR da branch `claude/loving
 
 Pedro: revisar e mesclar a PR de senha/Conta/convite (`claude/loving-ride-dkqizx` → `main`). Depois do merge, trocar a senha temporária pela página Conta em produção. Em seguida, com confirmação explícita: limpar restos E2E da produção e seguir as fatias restantes da T14 (Pro Vercel/Supabase, domínio, modelos de e-mail da fatia 4). Sem dado real da empresa antes do upgrade de planos (D1/D2).
 
-Contexto de 2026-11-30 (ainda válido): app em `https://trilhajp3.vercel.app` (Vercel Hobby, produção = `main`, banco `wbvucx…`). Banco de teste `trilhajp3-teste` (`xnozfv…`) reativado; CI, prévias e sessões de nuvem usam só ele. Admin `owner` nos 2 bancos com o mesmo e-mail. Spec de senha (`tasks/senha-spec.md`): fatias 1 a 3 e 5 nesta PR; fatia 4 (modelos de e-mail) adiada até Supabase Pro (arquivos em `supabase/templates/`). Até o upgrade, "Esqueci a senha" e o convite por e-mail real não fecham o fluxo; a Conta e os E2E com `generateLink` funcionam.
+Contexto de 2026-11-30 (ainda válido): app em `https://trilhajp3.vercel.app` (Vercel Hobby, produção = `main`, banco `wbvucx…`). Banco de teste `trilhajp3-teste` (`xnozfv…`); CI, prévias e sessões de nuvem usam só ele. **Em 2026-12-09 o host de teste voltou a falhar com ENOTFOUND (projeto Free pausado de novo)** — o job `db` da PR #19 falhou por isso; Restore no painel antes do re-run. Admin `owner` nos 2 bancos com o mesmo e-mail. Spec de senha (`tasks/senha-spec.md`): fatias 1 a 3 e 5 nesta PR; fatia 4 (modelos de e-mail) adiada até Supabase Pro (arquivos em `supabase/templates/`). Até o upgrade, "Esqueci a senha" e o convite por e-mail real não fecham o fluxo; a Conta e os E2E com `generateLink` funcionam. Rascunho de operação: `docs/OPERACAO-PRODUCAO.md` (T14 fatia 5 parcial).
 
 ## Conserto da janela (2026-11-04, PR #12)
 
@@ -86,7 +86,8 @@ Comandos: `npm run db:migrate` (aplica `supabase/migrations/` pela Management AP
    - na T14, conferir quais métricas o painel da Vercel mostra sem o Observability Plus;
    - 17 anexos órfãos de execuções antigas do E2E foram removidos do projeto de teste em 2026-11-15, a pedido do Pedro.
 9. **Senha, 2026-12-09:** fatia 4 (aplicar modelos em `supabase/templates/` nos 2 projetos Auth) bloqueada no plano gratuito. PR de senha aguarda merge. Troca da senha temporária do Pedro: página Conta após o merge.
-10. **T14 restante (aguarda decisão do Pedro):** limpeza dos restos E2E na produção (só com confirmação explícita); upgrade Vercel Pro e Supabase Pro antes de dado real; domínio `trilhajp3.com`; fatias restantes do `tasks/t14-spec.md`.
+10. **T14 restante (aguarda decisão do Pedro):** limpeza dos restos E2E na produção (só com confirmação explícita); upgrade Vercel Pro e Supabase Pro antes de dado real; domínio `trilhajp3.com`; fatias restantes do `tasks/t14-spec.md`. Rascunho em `docs/OPERACAO-PRODUCAO.md`.
+11. **CI 2026-12-09:** job `db` vermelho por `trilhajp3-teste` pausado (`xnozfvvpsbadsnzeddkj.supabase.co`). Não é regressão da PR de senha.
 
 ## Notas de ambiente
 
