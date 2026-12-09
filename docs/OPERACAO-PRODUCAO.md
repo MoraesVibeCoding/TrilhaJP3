@@ -50,13 +50,15 @@ Script: `npm run cleanup:test-data` (lista) e `npm run cleanup:test-data -- --ap
 
 ## Antes do primeiro dado real (checklist)
 
-1. Contratar Vercel Pro e Supabase Pro (preço na página oficial no dia da contratação).
+1. Contratar Vercel Pro e Supabase Pro. Preços oficiais conferidos em **2026-12-09** (revalidar no dia da contratação):
+   - [Vercel Pro](https://vercel.com/pricing): **US$ 20/mês** (Hobby US$ 0; uso comercial exige Pro).
+   - [Supabase Pro](https://supabase.com/pricing): **a partir de US$ 25/mês** (inclui 1 projeto Micro via crédito de US$ 10; backup diário 7 dias; **não pausa**; proteção contra senha vazada; templates Auth customizáveis). Org com 2 projetos Micro ≈ US$ 35/mês (plano + 2× compute − crédito).
 2. Ligar proteção contra senha vazada (S3 em `docs/SEGURANCA.md`; exige Supabase Pro).
 3. Conferir backup diário do Pro.
 4. Rodar o teste de restauração do banco e dos anexos no computador do Pedro.
-5. Aplicar os modelos de e-mail (abaixo) nos dois projetos Auth — fatia 4 da spec de senha (após Supabase Pro).
+5. Aplicar os modelos de e-mail (abaixo) nos dois projetos Auth — fatia 4 da spec de senha (após Supabase Pro): `npm run auth:apply-templates`.
 6. Trocar qualquer senha temporária pela página Conta (`/conta`), depois do merge desta PR de senha.
-7. Considerar Observability Plus se o RED por rota for necessário sem upgrade de plano completo (ver `docs/SPEC.md` §4.6).
+7. Considerar Observability Plus se o RED por rota for necessário (Hobby: logs 1 h; ver `docs/SPEC.md` §4.6).
 
 ## Modelos de e-mail (após Supabase Pro)
 
