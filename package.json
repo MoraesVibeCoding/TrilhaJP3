@@ -16,6 +16,7 @@
     "test:db": "vitest run --config vitest.db.config.mts",
     "db:migrate": "node scripts/db-migrate.mjs",
     "db:restore-project": "node scripts/db-restore-project.mjs",
+    "auth:apply-templates": "node scripts/auth-apply-templates.mjs",
     "storage:orphans": "node scripts/storage.mjs orphans",
     "storage:backup": "node scripts/storage.mjs backup",
     "storage:restore": "node scripts/storage.mjs restore",

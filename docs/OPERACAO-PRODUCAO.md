@@ -62,11 +62,16 @@ Script: `npm run cleanup:test-data` (lista) e `npm run cleanup:test-data -- --ap
 
 Arquivos prontos em `supabase/templates/` (`recovery.html`, `invite.html`). Fonte: [Email templates](https://supabase.com/docs/guides/auth/auth-email-templates) (Management API `PATCH /v1/projects/{ref}/config/auth`).
 
-1. Nos **dois** projetos (produção `wbvucx…` e teste `xnozfv…`), Auth → Email Templates (ou API com `SUPABASE_ACCESS_TOKEN`).
-2. **Reset password:** assunto `Crie uma senha nova no TrilhaJp3`; corpo = conteúdo de `recovery.html` (usa `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery`).
-3. **Invite user:** assunto conforme o template de convite; corpo = `invite.html` (`type=invite`).
-4. Conferir Site URL e redirect allow list apontando para o app (`https://trilhajp3.vercel.app` na produção; URL de prévia/teste no projeto de teste).
-5. Só depois disso o fluxo real de "Esqueci a senha" / convite por e-mail fecha ponta a ponta (até lá, Conta logada e E2E com `generateLink`).
+1. Nos **dois** projetos (produção `wbvucx…` e teste `xnozfv…`), com `SUPABASE_ACCESS_TOKEN` e a URL do projeto alvo:
+   ```bash
+   export NEXT_PUBLIC_SUPABASE_URL='https://….supabase.co'
+   export SUPABASE_ACCESS_TOKEN='sbp_…'
+   npm run auth:apply-templates
+   ```
+   Alternativa: Auth → Email Templates no painel.
+2. O script aplica: **Reset password** (`recovery.html`, assunto `Crie uma senha nova no TrilhaJp3`) e **Invite user** (`invite.html`, assunto `Seu acesso ao TrilhaJp3`), via `PATCH /v1/projects/{ref}/config/auth`.
+3. Conferir Site URL e redirect allow list apontando para o app (`https://trilhajp3.vercel.app` na produção; URL de prévia/teste no projeto de teste).
+4. Só depois disso o fluxo real de "Esqueci a senha" / convite por e-mail fecha ponta a ponta (até lá, Conta logada e E2E com `generateLink`).
 
 ## Métricas e logs (conferido 2026-12-09)
 

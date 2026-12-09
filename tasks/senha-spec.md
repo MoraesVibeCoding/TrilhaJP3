@@ -80,7 +80,7 @@ Documentação oficial do Supabase consultada em 2026-11-24 (guia de autenticaç
 2. 3 propostas em HTML (Conta, Esqueci e Nova senha) e a sua escolha. Cerca de 40 min.
 3. As 3 telas, o link na barra lateral e no Entrar, e o E2E. Cerca de 1h20.
 4. Os modelos de e-mail em produção e no teste, o deploy e a troca da sua senha temporária por você. Cerca de 20 min.
-   - **Adiada para as etapas finais do projeto (decisão do Pedro em 2026-11-30):** editar os modelos de e-mail exige o plano Pro do Supabase, e o projeto está no gratuito. Os modelos prontos estão em `supabase/templates/` (`recovery.html` e `invite.html`), com o `site_url` do teste em `http://localhost:3000` (opção 1, escolhida em 2026-11-30). Até o upgrade, "Esqueci a senha" e o convite não funcionam por e-mail: o modelo padrão manda `{{ .ConfirmationURL }}`, que o app não recebe. A Conta funciona sem e-mail.
+   - **Adiada para as etapas finais do projeto (decisão do Pedro em 2026-11-30):** editar os modelos de e-mail exige o plano Pro do Supabase, e o projeto está no gratuito. Os modelos prontos estão em `supabase/templates/` (`recovery.html` e `invite.html`), com o `site_url` do teste em `http://localhost:3000` (opção 1, escolhida em 2026-11-30). Aplicação: `npm run auth:apply-templates` (Management API) após o Pro — ver `docs/OPERACAO-PRODUCAO.md`. Até o upgrade, "Esqueci a senha" e o convite não funcionam por e-mail: o modelo padrão manda `{{ .ConfirmationURL }}`, que o app não recebe. A Conta funciona sem e-mail.
 5. Revisão, `docs/STATUS.md` e PR. Cerca de 20 min. **Feita em 2026-12-09** (STATUS atualizado; PR da branch `claude/loving-ride-dkqizx`).
 
 Total estimado: cerca de 3h40.
