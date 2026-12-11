@@ -2096,6 +2096,57 @@ th[aria-sort] .sort-button {
   font-size: 0.875rem;
   font-weight: 600;
 }
+/* Senha, proposta A (2026-11-30): link de texto, dica e erro por campo, aviso de sucesso */
+.text-link {
+  color: var(--mc-texto-titulo);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--mc-alta);
+  text-underline-offset: 3px;
+}
+.login-lead {
+  margin: -0.75rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--mc-texto-apoio);
+  text-wrap: pretty;
+}
+.field-hint {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--mc-texto-apoio);
+}
+.field-error {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--mc-texto);
+}
+.login-input[aria-invalid="true"] {
+  border: 2px solid var(--mc-texto);
+}
+/* Vazio, o aviso fica no DOM (região viva) sem somar espaço, como o .login-error */
+.notice:empty {
+  margin-bottom: -1rem;
+}
+.notice:not(:empty) {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--mc-borda-controle);
+  border-radius: var(--mc-raio-10);
+  background: var(--mc-superficie-suave);
+  color: var(--mc-texto);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.account-email {
+  margin: 0.5rem 0 0;
+  color: var(--mc-texto-apoio);
+}
+.account-email strong {
+  color: var(--mc-texto);
+  font-weight: 600;
+}
+.account-form {
+  width: min(100%, 22rem);
+}
 .login-note {
   font-size: 0.875rem;
   text-wrap: pretty;

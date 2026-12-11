@@ -1,6 +1,6 @@
 # Roadmap: TrilhaJp3 (v1, módulo Projetos e demandas)
 
-Status: **proposta, aguardando "DE ACORDO" do Pedro.** Base: `docs/SPEC.md` (aprovada), `docs/STATUS.md`, revisão de 2026-10-22.
+Status: **aprovado; atualizado em 2026-11-30.** T0 a T13 em `main` (último: PR #18). T14 em andamento: app publicado na Vercel desde 2026-11-16. Base: `docs/SPEC.md` (aprovada), `docs/STATUS.md`.
 Skills usadas para montar: `planning-and-task-breakdown`, `spec-driven-development`, `find-skills` (a busca no skills.sh falhou; nenhuma skill nova foi recomendada).
 Tarefas rastreadas em GitHub Issues (`docs/agents/issue-tracker.md`). Os issues só serão criados depois da aprovação.
 
@@ -116,11 +116,11 @@ Decisões aprovadas em 2026-10-22: proposta **B, mesa dividida**. Entrada padrã
 Depois da v1, sem depender de refazer nada: Por prioridade, Por prazo (precisa de data na demanda), Por etiqueta (precisa da T8).
 **T5b. 🎨 Demanda em página inteira** (S) — ✅ construída (2026-10-26), proposta A (três colunas), revisão final do `impeccable` aplicada: rota `/demandas/[id]` com link permanente; a janela tem o atalho "Abrir em página inteira" (aprovado, R1).
 **T6d. 🎨 Captura rápida** (S) — ✅ construída (2026-10-23), proposta B: botão "Nova demanda" e tecla `C` abrem uma janela de um campo, `Enter` cria, aviso de título parecido. Grava no banco desde a T5.
-**T7. Subtarefas, um nível** (S): segundo nível rejeitado por regra e por teste.
-**T8. 🎨 Etiquetas** (S): criar, aplicar, filtrar.
-**T9. 🎨 Comentários** (S): escapados contra XSS; só membros da empresa leem.
-**T10. Histórico por gatilhos** (M): todo evento gerado no banco; histórico só de leitura. Alto risco: `doubt-driven-development`.
-**T11. 🎨 Anexos** (M): tipos e 10 MB validados no servidor e no bucket; arquivo de outra empresa inacessível. Alto risco.
+**T7. Subtarefas, um nível** (S) — ✅ em `main` (PR #10): segundo nível rejeitado por regra e por teste.
+**T8. 🎨 Etiquetas** (S) — ✅ em `main` (PR #11): criar, aplicar, filtrar.
+**T9. 🎨 Comentários** (S) — ✅ em `main` (PRs #13 e #14): escapados contra XSS; só membros da empresa leem.
+**T10. Histórico por gatilhos** (M) — ✅ em `main` (PRs #15 e #16, fuso de São Paulo): todo evento gerado no banco; histórico só de leitura. Alto risco: `doubt-driven-development`.
+**T11. 🎨 Anexos** (M) — ✅ em `main` (PR #17): tipos e 10 MB validados no servidor e no bucket; arquivo de outra empresa inacessível. Alto risco.
 
 Cada tarefa 🎨 repete a regra 1 (3 propostas, aprovação, revisor final). Critérios de aceite detalhados vêm da `docs/SPEC.md`, seção 6, e são reafirmados no issue de cada tarefa.
 
@@ -131,8 +131,19 @@ Cada tarefa 🎨 repete a regra 1 (3 propostas, aprovação, revisor final). Cri
 ### Fase 4: Entrega
 
 **T12. 🎨 PWA** (S) — ✅ construída (2026-10-26), ícone A (Floresta): manifest e ícones do kit; instalável no computador, iPad (manual) e celular. Spec em `tasks/t12-spec.md`.
-**T13. Endurecimento e observabilidade** (M): revisão OWASP sem pendência crítica, cabeçalhos de segurança, logs estruturados, métricas RED, rotina de backup documentada (`security-and-hardening`, `observability-and-instrumentation`).
+**T13. Endurecimento e observabilidade** (M) — ✅ em `main` (PR #18), revisão em `docs/SEGURANCA.md`: revisão OWASP sem pendência crítica, cabeçalhos de segurança, logs estruturados, métricas RED, rotina de backup documentada (`security-and-hardening`, `observability-and-instrumentation`).
 **T14. Produção** (M): migração para Vercel Pro e Supabase Pro (D1 e D2) **antes de dado real**, deploy progressivo, rollback testado, domínio `trilhajp3.com` se aprovado (`shipping-and-launch`, `ci-cd-and-automation`).
+
+**T14, estado em 2026-11-30** (conferido na Vercel; spec em `tasks/t14-spec.md`, branch `claude/t14-spec`):
+
+- Já publicado: `https://trilhajp3.vercel.app` (Hobby), produção = `main` (PR #18). Produção usa o Supabase `wbvucx…`; prévias e desenvolvimento usam o banco de teste. Só chaves públicas na Vercel.
+- Pendente:
+  1. Pedro: conferir se a proteção de deploy da Vercel bloqueia o endereço de produção para quem não tem login na Vercel.
+  2. Usuários novos: Pedro cria no painel do Supabase de produção; Claude cria o vínculo com a empresa. Decidir o papel antes (hoje só existe `owner`).
+  3. Spec de senha (`tasks/senha-spec.md`) aguardando aprovação; fatia 1 construída na branch.
+  4. Fatias 2 (limpeza), 4 (ensaio de rollback) e 5 (guia) da T14.
+  5. Antes de dado real: backup manual ou planos Pro (ADR 0001), proteção de senha vazada (S3), teste de restauração.
+- Cloudflare: avaliação de segurança opcional, numa prévia paralela, sem tirar a Vercel do ar.
 
 ### Checkpoint final
 

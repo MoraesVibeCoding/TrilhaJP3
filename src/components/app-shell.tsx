@@ -14,6 +14,8 @@ const NAV = [
   { href: "/", label: "Retomar", icon: "inicio" },
   { href: "/demandas", label: "Demandas", icon: "menu" },
   { href: "/projetos", label: "Projetos", icon: "pasta" },
+  // Senha, proposta A (2026-11-30): último item, logo acima do Sair.
+  { href: "/conta", label: "Conta", icon: "usuario" },
 ] as const;
 
 function isCurrent(pathname: string, href: string) {

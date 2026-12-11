@@ -1,0 +1,15 @@
+<!-- Modelo "Reset password" do Supabase Auth (tasks/senha-spec.md, item 6). Colado no painel dos 2 bancos.
+     Assunto: Crie uma senha nova no TrilhaJp3 -->
+<h2>Senha nova no TrilhaJp3</h2>
+<p>Recebemos um pedido para criar uma senha nova para a sua conta.</p>
+<p>
+  <a
+    href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery"
+    >Criar senha nova</a
+  >
+</p>
+<p>
+  O link vale por 1 hora e funciona uma vez. Se você não pediu, ignore este
+  e-mail: a sua senha atual continua valendo.
+</p>
+<p>Moraes Coding</p>

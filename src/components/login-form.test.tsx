@@ -13,7 +13,7 @@ vi.mock("next/navigation", () => ({
 }));
 vi.mock("@/app/entrar/actions", () => ({ signIn }));
 
-const { LoginForm } = await import("./login-form");
+const { LoginForm, LoginNotice } = await import("./login-form");
 
 afterEach(() => {
   cleanup();
@@ -81,4 +81,26 @@ test("depois do erro o e-mail continua no campo; a senha, não", async () => {
     "pedro@exemplo.com.br",
   );
   expect((screen.getByLabelText("Senha") as HTMLInputElement).value).toBe("");
+});
+
+test("aviso depois de trocar a senha pelo link", () => {
+  search.current = "senha=trocada";
+  render(<LoginNotice />);
+  expect(screen.getByRole("status").textContent).toBe(
+    "Senha trocada. Entre com a senha nova.",
+  );
+});
+
+test("aviso de link vencido ou já usado", () => {
+  search.current = "link=invalido";
+  render(<LoginNotice />);
+  expect(screen.getByRole("status").textContent).toBe(
+    "O link venceu ou já foi usado. Peça outro em Esqueci a senha.",
+  );
+});
+
+test("sem parâmetro conhecido, nenhum aviso", () => {
+  search.current = "senha=outra";
+  const { container } = render(<LoginNotice />);
+  expect(container.textContent).toBe("");
 });

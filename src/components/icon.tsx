@@ -24,6 +24,8 @@ const PATHS = {
   etiqueta:
     "M3 3H11L21 13L13 21L3 11ZM9 7.5A1.5 1.5 0 1 1 6 7.5A1.5 1.5 0 1 1 9 7.5Z",
   lua: "M20 14.5A8 8 0 0 1 9.5 4A8 8 0 1 0 20 14.5Z",
+  usuario:
+    "M16 8A4 4 0 1 1 8 8A4 4 0 1 1 16 8ZM4 21V19A5 5 0 0 1 9 14H15A5 5 0 0 1 20 19V21",
 } as const;
 
 export type IconName = keyof typeof PATHS;

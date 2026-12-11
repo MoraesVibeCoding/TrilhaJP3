@@ -15,6 +15,8 @@
     "test:e2e": "playwright test",
     "test:db": "vitest run --config vitest.db.config.mts",
     "db:migrate": "node scripts/db-migrate.mjs",
+    "db:restore-project": "node scripts/db-restore-project.mjs",
+    "auth:apply-templates": "node scripts/auth-apply-templates.mjs",
     "storage:orphans": "node scripts/storage.mjs orphans",
     "storage:backup": "node scripts/storage.mjs backup",
     "storage:restore": "node scripts/storage.mjs restore",
@@ -27,7 +29,7 @@
   "dependencies": {
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.118.0",
-    "next": "16.4.2",
+    "next": "^16.5.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "zod": "4.6.7"

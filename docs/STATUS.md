@@ -1,10 +1,12 @@
 # STATUS — TrilhaJp3
 
-Atualizado em 2026-11-15 (T11 mesclada, PR #17; T13 construída na branch `claude/t13-spec`). Leia junto com `docs/SPEC.md` (aprovada, "DE ACORDO" do Pedro).
+Atualizado em 2026-12-11 (bloqueio Free teste ainda ENOTFOUND; preços Pro e domínio revalidados; fatia 5 da senha + T14 parcial nas PRs #19/#20). Leia junto com `docs/SPEC.md` (aprovada, "DE ACORDO" do Pedro).
 
 ## Próxima ação
 
-Pedro: revisar a PR da T13 (endurecimento e observabilidade, branch `claude/t13-spec`, spec `tasks/t13-spec.md`, revisão em `docs/SEGURANCA.md`). Depois: rodar o teste de restauração do banco e dos anexos no seu computador (`docs/OPERACAO-BACKUP.md`) e seguir para a T14 (produção).
+Pedro: **Resume/Restore** do Free de teste [`trilhajp3-teste`](https://supabase.com/dashboard/project/xnozfvvpsbadsnzeddkj) (painel) **ou** `npm run db:restore-project` com `NEXT_PUBLIC_SUPABASE_URL` do teste + `SUPABASE_ACCESS_TOKEN`. Conferido **2026-12-11 ~10:16 America/Sao_Paulo**: DNS ainda ENOTFOUND; sem token no Cloud Agent. Depois o CI verde: mesclar nesta ordem PR #19 (senha/Conta) e PR #20 (cleanup T14). Pós-merge: trocar a senha temporária pela Conta em produção; com confirmação explícita, limpar restos E2E; seguir Pro Vercel/Supabase, domínio e modelos de e-mail (fatia 4). Sem dado real da empresa antes do upgrade de planos (D1/D2).
+
+Contexto: app em `https://trilhajp3.vercel.app` (Vercel Hobby, produção = `main`, banco `wbvucx…`). Banco de teste `trilhajp3-teste` (`xnozfv…`); CI, prévias e sessões de nuvem usam só ele. Dependências: Next.js **16.5.1** (`next upgrade --agent=security`; `npm audit` 0 high+). Spec de senha (`tasks/senha-spec.md`): fatias 1 a 3 e 5 na PR #19; fatia 4 adiada até Supabase Pro (`supabase/templates/`). T14 parcial na PR #20 (`cleanup:test-data`, `db:restore-project`, SPEC §4.6). Operação: `docs/OPERACAO-PRODUCAO.md`.
 
 ## Conserto da janela (2026-11-04, PR #12)
 
@@ -35,7 +37,7 @@ Ver `docs/PRINCIPIOS-OBJETIVOS.md`, seção 5.
 
 ## Em uma frase
 
-TrilhaJp3 é o sistema de gestão da empresa (Moraes Coding). A v1 é o módulo Projetos e demandas. Prontas e em `main`: T0, T1-R, T2 (empresas e RLS), T3 (login), T4 (projetos), T12 (PWA) e as telas da T5b e T6a a T6d. A T5 (demandas reais) está em `main` (PR #5). A troca de marca para Moraes Coding está em `main` (PR #9). A T7 (subtarefas) está em `main` (PR #10). A T8 (etiquetas) está em `main` (PR #11). O conserto da janela está em `main` (PR #12). A T9 (comentários) está em `main` (PRs #13 e #14). A T10 (histórico) está em `main` (PR #15), e as datas saem sempre no fuso de São Paulo (PR #16). A T11 (anexos: bucket privado, miniaturas, só quem enviou remove) está em `main` (PR #17). A T13 (cabeçalhos de segurança e CSP, logs JSON com id da requisição, órfãos, backup e restauração dos anexos, revisão OWASP e checagens de segurança do CI bloqueando) está construída na branch `claude/t13-spec`. Próxima: T14.
+TrilhaJp3 é o sistema de gestão da empresa (Moraes Coding). A v1 é o módulo Projetos e demandas. Em `main`: T0 a T13 (incluindo T5 demandas reais, marca Moraes Coding, T7–T11, T12 PWA, T13 endurecimento — PR #18). A spec de senha (Conta, Esqueci, Nova senha, convite; fatias 1–3 e 5) está na branch `claude/loving-ride-dkqizx`, com PR aberta em 2026-12-09; fatia 4 (e-mail) espera Supabase Pro. Próximo bloco: T14 restante.
 
 ## Decisões fechadas (resumo)
 
@@ -47,19 +49,26 @@ TrilhaJp3 é o sistema de gestão da empresa (Moraes Coding). A v1 é o módulo 
 6. Varredura de segredos: recurso nativo do GitHub, não o gitleaks (exige licença para organização).
 7. Design: toda decisão de design e layout passa pela skill `impeccable`, usando o kit de marca em `docs/brand/`.
 
-## Estado do código (2026-10-29)
+## Estado do código (2026-12-09)
 
 | Item | Estado |
 |---|---|
 | Base (Next.js 16, TS estrito, ESLint, Prettier, Vitest, Playwright, CI) | Pronto |
-| Supabase: empresas, vínculos e RLS (T2) | Pronto |
-| Login e sessão (T3) | Pronto |
+| Supabase: empresas, vínculos e RLS (T2) | Pronto, em `main` |
+| Login e sessão (T3) | Pronto, em `main` |
 | Projetos (T4) | Pronto, em `main` (PR #4) |
 | Demandas reais (T5) | Pronto, em `main` (PR #5) |
-| Etiquetas (T8) | Construída na branch `claude/t8-spec`; 375 testes unitários, E2E 134, banco 45 (2026-11-02) |
-| Subtarefas (T7) | Pronto, em `main` (PR #10); 354 testes unitários, E2E 127, banco 37 (2026-10-31) |
-| Marca Moraes Coding | Pronto, em `main` (PR #9); 333 testes unitários, E2E 117, banco 29, build, gitleaks, osv-scanner, semgrep e npm audit limpos (2026-10-30) |
-| CI | `check:floor` vermelho por asserções reescritas (aceito pelo Pedro na T4 e na T5); o resto verificado localmente |
+| Marca Moraes Coding | Pronto, em `main` (PR #9) |
+| Subtarefas (T7) | Pronto, em `main` (PR #10) |
+| Etiquetas (T8) | Pronto, em `main` (PR #11) |
+| Comentários (T9) | Pronto, em `main` (PRs #13–#14) |
+| Histórico (T10) + fuso | Pronto, em `main` (PRs #15–#16) |
+| Anexos (T11) | Pronto, em `main` (PR #17) |
+| PWA (T12) | Pronto, em `main` (PR #1) |
+| Endurecimento (T13) | Pronto, em `main` (PR #18) |
+| Senha / Conta / convite | Fatias 1–3 e 5 na PR #19 (`claude/loving-ride-dkqizx`); fatia 4 adiada (Supabase Pro) |
+| T14 produção | Parcial na PR #20 (`cleanup:test-data`, restore, métricas); faltam limpeza E2E em prod (confirmação), Pro, domínio e e-mail |
+| Next.js | 16.5.1 nas PRs #19/#20 (upgrade de segurança; audit limpo) |
 
 Comandos: `npm run db:migrate` (aplica `supabase/migrations/` pela Management API; `--rollback <versão>` reverte), `npm run test:db`, `npm test`, `npm run test:e2e`, `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run build`.
 
@@ -72,11 +81,14 @@ Comandos: `npm run db:migrate` (aplica `supabase/migrations/` pela Management AP
 5. **Docker:** o ambiente de nuvem não tem daemon do Docker, então o Supabase local não sobe lá. Os testes de RLS usam o projeto Supabase de teste.
 6. **Marca:** o pedido de registro no INPI ainda não foi feito. O Pedro disse que fará.
 7. `npm audit --audit-level=high`: 0 vulnerabilidades em 2026-10-26 (os 5 alertas antigos do ESLint sumiram). Em 2026-11-15: 0 nas dependências de produção, 8 moderadas nas de desenvolvimento.
-8. **T13, 2026-11-15:**
+8. **T13, 2026-11-15 (mesclada em 2026-11-16, PR #18):**
    - pendências de segurança S3 (senha vazada, só no Supabase Pro), S4 (`minimatch` Médio, só do lint, revisar até 2026-12-15) e S6 (MFA), em `docs/SEGURANCA.md`;
    - o teste de restauração do banco e dos anexos ainda não rodou: depende do computador do Pedro;
    - na T14, conferir quais métricas o painel da Vercel mostra sem o Observability Plus;
    - 17 anexos órfãos de execuções antigas do E2E foram removidos do projeto de teste em 2026-11-15, a pedido do Pedro.
+9. **Senha, 2026-12-09:** fatia 4 (aplicar modelos em `supabase/templates/` nos 2 projetos Auth) bloqueada no plano gratuito. PR de senha aguarda merge. Troca da senha temporária do Pedro: página Conta após o merge.
+10. **T14 restante (aguarda decisão do Pedro):** limpeza dos restos E2E na produção (só com confirmação explícita); upgrade Vercel Pro e Supabase Pro antes de dado real; domínio `trilhajp3.com`; fatias restantes do `tasks/t14-spec.md`. Rascunho em `docs/OPERACAO-PRODUCAO.md`.
+11. **CI 2026-12-09:** job `db` vermelho por `trilhajp3-teste` pausado (`xnozfvvpsbadsnzeddkj.supabase.co`). Não é regressão da PR de senha.
 
 ## Notas de ambiente
 

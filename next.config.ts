@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Política do `next upgrade --agent=security` (16.4.2 → 16.5.1).
+  experimental: {
+    agentUpgrade: "security",
+  },
   // T13: cabeçalhos de segurança em todas as respostas.
   async headers() {
     return [

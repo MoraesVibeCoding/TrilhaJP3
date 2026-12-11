@@ -99,6 +99,12 @@ Ciclo Red-Green-Refactor. Pirâmide: 80% unitários, 15% integração, 5% E2E.
 
 - Logs estruturados em JSON, com id de requisição.
 - Métricas RED (taxa, erros, duração) das rotas principais. **T13, decisão do Pedro em 2026-11-11:** pelas métricas que a Vercel já mede de cada requisição, sem OpenTelemetry nem serviço externo. Quais aparecem sem o Observability Plus é conferido na T14.
+- **Conferência T14 (2026-12-09), projeto `trilhajp3` no Hobby, sem Observability Plus e sem Web Analytics:**
+  - **Logs de runtime:** a API retém **1 hora** no Hobby (janela maior → 400). Em tráfego só de CDN/`prerender` (ex.: `/entrar` com `x-vercel-cache: HIT`) não há linhas de função; os JSON de `src/lib/log.ts` (`requestId`) aparecem quando a função roda e chama `log`/`console.error` (erros, Supabase).
+  - **Erros agregados:** `get_runtime_errors` responde sem Plus; em 2026-12-09 não havia cluster de erro na janela consultada.
+  - **Métricas RED por rota (taxa/erros/duração):** a consulta de métricas (`vercel.request.count`, duração de função etc.) **exige Observability Plus** (doc oficial: *Querying observability metrics requires Observability Plus*). Sem Plus, o RED completo **não** fecha no Hobby — pendência do Pedro (Plus ou Pro).
+  - **Cabeçalhos da T13 em produção:** conferidos com `curl` em `https://trilhajp3.vercel.app` (`Content-Security-Policy`, `Strict-Transport-Security`, `x-content-type-options`, `x-vercel-id`).
+  - **Deploy de produção atual (ponto A do ensaio de rollback, ainda não executado):** `dpl_HKjVuaBtqbwMXWzJjHbFc3E6EJnw` (`main` @ `eaa7b70`, `isRollbackCandidate: true`).
 - CI no GitHub Actions: formatação, lint, tipos, testes e build.
 - Deploy com prévia por branch. Rollback pelo painel da hospedagem. Mudanças de banco em duas etapas (adicionar, depois remover) para que o rollback do app seja seguro.
 
