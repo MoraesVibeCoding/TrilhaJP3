@@ -32,10 +32,24 @@ jobs:
       # CONSTRAINTS.md: todas bloqueiam (os avisos venceram em 2026-11-06; ligados na T13).
       - run: npm run check:floor
       # Versões fixas (T13): @latest mudaria o veredito sem mudança no repositório.
+      # Retry: sum.golang.org às vezes responde INTERNAL_ERROR (visto no CI da #20 em 2026-12-11).
       - name: Instalar gitleaks e osv-scanner
         run: |
-          go install github.com/zricethezav/gitleaks/v8@v8.28.0
-          go install github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.2.2
+          install_go() {
+            local pkg="$1"
+            local attempt=1
+            until go install "$pkg"; do
+              if [ "$attempt" -ge 4 ]; then
+                echo "go install falhou após $attempt tentativas: $pkg" >&2
+                return 1
+              fi
+              echo "go install falhou (tentativa $attempt); nova tentativa em $((attempt * 5))s: $pkg" >&2
+              sleep $((attempt * 5))
+              attempt=$((attempt + 1))
+            done
+          }
+          install_go github.com/zricethezav/gitleaks/v8@v8.28.0
+          install_go github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.2.2
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
       - name: Segredos (gitleaks)
         run: npm run check:secrets
