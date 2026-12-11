@@ -107,7 +107,7 @@ O app publicado na Vercel, com o banco de produção limpo e um rollback que já
 ## 7. Fatias
 
 1. Projeto de teste novo, migrações e Auth; troca dos segredos por você; CI verde. Cerca de 40 min (estimativa), mais o tempo da sua troca.
-2. Script de limpeza com teste e limpeza da produção, com a sua confirmação. Cerca de 50 min.
+2. Script de limpeza com teste e limpeza da produção, com a sua confirmação. Cerca de 50 min. **Parcial em 2026-12-09:** `scripts/cleanup-test-data.mjs` + testes unitários e de banco (`npm run cleanup:test-data`); a limpeza na produção continua bloqueada até a sua confirmação explícita e o unpause do `trilhajp3-teste` para o CI/db.
 3. Deploy na Vercel e conferência. Cerca de 40 min, mais o tempo da importação ou da autorização.
 4. Ensaio de rollback, métricas e logs. Cerca de 30 min.
 5. `docs/OPERACAO-PRODUCAO.md`, `docs/STATUS.md`, `docs/SPEC.md` e a PR. Cerca de 25 min. **Parcial em 2026-12-09:** `docs/OPERACAO-PRODUCAO.md` criado com o estado atual e as pendências; falta o ensaio de rollback (fatia 4) e o fechamento após a limpeza.
