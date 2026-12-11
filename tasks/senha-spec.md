@@ -88,5 +88,5 @@ Total estimado: cerca de 3h40.
 ## 6. Riscos
 
 1. **Senha temporária:** ela passou por este ambiente em 2026-11-24 (o arquivo já foi apagado). Troque assim que a página Conta estiver no ar.
-2. **CI ainda no banco de produção:** os segredos do GitHub ainda apontam para produção. O E2E desta tarefa cria e apaga usuários fictícios, então **troque os segredos (passo 3 da T14) antes do CI desta PR rodar**.
+2. **Free de teste pausado:** o CI (jobs `db` e `e2e`) usa o projeto `trilhajp3-teste` (`xnozfv…`). Se o Free estiver pausado, o host resolve com ENOTFOUND e o CI fica vermelho até Resume/`db:restore-project` (ver `docs/STATUS.md` e `docs/OPERACAO-PRODUCAO.md`).
 3. **Modelo de e-mail:** se ele não for trocado, o link volta para o fluxo antigo e não funciona. A fatia 4 confere o modelo com um envio real para você.

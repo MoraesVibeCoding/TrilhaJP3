@@ -50,7 +50,7 @@ Script: `npm run cleanup:test-data` (lista) e `npm run cleanup:test-data -- --ap
 
 ## Antes do primeiro dado real (checklist)
 
-1. Contratar Vercel Pro e Supabase Pro. Preços oficiais conferidos em **2026-12-09** (revalidar no dia da contratação):
+1. Contratar Vercel Pro e Supabase Pro. Preços oficiais conferidos em **2026-12-11** (revalidar no dia da contratação):
    - [Vercel Pro](https://vercel.com/pricing): **US$ 20/mês** (Hobby US$ 0; uso comercial exige Pro).
    - [Supabase Pro](https://supabase.com/pricing): **a partir de US$ 25/mês** (inclui 1 projeto Micro via crédito de US$ 10; backup diário 7 dias; **não pausa**; proteção contra senha vazada; templates Auth customizáveis). Org com 2 projetos Micro ≈ US$ 35/mês (plano + 2× compute − crédito).
 2. Ligar proteção contra senha vazada (S3 em `docs/SEGURANCA.md`; exige Supabase Pro).
@@ -96,7 +96,7 @@ Detalhe e fontes: `docs/SPEC.md` seção 4.6.
 
 ## Domínio `trilhajp3.com` (quando decidir)
 
-Fora do escopo obrigatório da T14 atual. Conferido em **2026-12-09** via Vercel Domains API: **disponível**; registro 1 ano ≈ **US$ 11,90** (renovação/transferência no mesmo valor — revalidar no dia da compra).
+Fora do escopo obrigatório da T14 atual. Conferido em **2026-12-11** via Vercel Domains API: **disponível**; registro 1 ano ≈ **US$ 11,90** (renovação/transferência no mesmo valor — revalidar no dia da compra).
 
 Passos quando for a hora (Vercel + DNS):
 
@@ -106,9 +106,9 @@ Passos quando for a hora (Vercel + DNS):
 4. Conferir HTTPS e login em `/entrar` no domínio próprio.
 5. Manter `*.vercel.app` como fallback até validar.
 
-## Pendências da T14 (2026-12-09)
+## Pendências da T14 (2026-12-11)
 
-1. Reativar `trilhajp3-teste` e deixar o CI verde (`db:restore-project` ou Resume).
+1. Reativar `trilhajp3-teste` e deixar o CI verde (`db:restore-project` ou Resume) — ainda ENOTFOUND em 2026-12-11 ~10:16 America/Sao_Paulo.
 2. Confirmação do Pedro para `--apply` da limpeza na produção (após backup).
-3. Ensaio de rollback A → B → A (A já registrado).
+3. Ensaio de rollback A → B → A (A já registrado; produção só tem deploy A — falta B).
 4. Planos Pro, domínio (acima), modelos de e-mail e (se quiser RED completo) Observability Plus.
