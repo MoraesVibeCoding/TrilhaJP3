@@ -20,3 +20,10 @@ test("mesa dividida: a marca na faixa e o formulário ao lado", () => {
   );
   expect(metadata.title).toBe("Entrar · TrilhaJp3");
 });
+
+test("o link Esqueci a senha leva para /entrar/esqueci", () => {
+  render(<LoginPage />);
+  expect(
+    screen.getByRole("link", { name: "Esqueci a senha" }).getAttribute("href"),
+  ).toBe("/entrar/esqueci");
+});

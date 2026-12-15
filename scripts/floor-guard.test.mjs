@@ -1,8 +1,12 @@
+// Cada caso faz git init + spawn do guard; sob cobertura paralela o default 5s estoura.
 import { afterEach, expect, test } from "vitest";
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+
+const timeout = 30_000;
+const it = (name, fn) => test(name, fn, timeout);
 
 const guard = resolve("scripts/floor-guard.mjs");
 const dirs = [];
@@ -33,13 +37,13 @@ function repo() {
 const run = (cwd) =>
   spawnSync("node", [guard, "--base", "HEAD"], { cwd, encoding: "utf8" });
 
-test("a clean change exits 0", () => {
+it("a clean change exits 0", () => {
   const dir = repo();
   writeFileSync(join(dir, "src/b.ts"), "export const b = 2;\n");
   expect(run(dir).status).toBe(0);
 });
 
-test("a new suppression comment in untracked code exits 1 and names the rule", () => {
+it("a new suppression comment in untracked code exits 1 and names the rule", () => {
   const dir = repo();
   writeFileSync(
     join(dir, "src/b.ts"),
@@ -50,7 +54,7 @@ test("a new suppression comment in untracked code exits 1 and names the rule", (
   expect(r.stderr).toContain("silenced-checker");
 });
 
-test("a skipped database test under supabase/ is caught", () => {
+it("a skipped database test under supabase/ is caught", () => {
   const dir = repo();
   mkdirSync(join(dir, "supabase/tests"), { recursive: true });
   writeFileSync(
@@ -62,7 +66,7 @@ test("a skipped database test under supabase/ is caught", () => {
   expect(r.stderr).toContain("test-made-easier");
 });
 
-test("an empty catch and a skipped test are caught", () => {
+it("an empty catch and a skipped test are caught", () => {
   const dir = repo();
   writeFileSync(join(dir, "src/c.ts"), "try { x(); } catch {}\n");
   writeFileSync(join(dir, "src/c.test.ts"), "test.skip('x', () => {});\n");
@@ -72,7 +76,7 @@ test("an empty catch and a skipped test are caught", () => {
   expect(r.stderr).toContain("test-made-easier");
 });
 
-test("lowering a threshold in CONSTRAINTS.md exits 1, raising it stays quiet", () => {
+it("lowering a threshold in CONSTRAINTS.md exits 1, raising it stays quiet", () => {
   const dir = repo();
   writeFileSync(
     join(dir, "CONSTRAINTS.md"),
@@ -86,13 +90,13 @@ test("lowering a threshold in CONSTRAINTS.md exits 1, raising it stays quiet", (
   expect(run(dir).status).toBe(0);
 });
 
-test("outside a git repository it exits 2, never 0", () => {
+it("outside a git repository it exits 2, never 0", () => {
   const dir = mkdtempSync(join(tmpdir(), "nogit-"));
   dirs.push(dir);
   expect(run(dir).status).toBe(2);
 });
 
-test("lowering a coverage threshold in vitest.config.mts is caught; raising it is silent", () => {
+it("lowering a coverage threshold in vitest.config.mts is caught; raising it is silent", () => {
   const dir = repo();
   const config = (n) =>
     `export default { test: { coverage: { thresholds: {\n  lines: ${n},\n  branches: 90,\n} } } };\n`;
@@ -110,7 +114,7 @@ test("lowering a coverage threshold in vitest.config.mts is caught; raising it i
   expect(r.stderr).toContain("vitest.config.mts");
 });
 
-test("deleting a coverage threshold in vitest.config.mts is caught", () => {
+it("deleting a coverage threshold in vitest.config.mts is caught", () => {
   const dir = repo();
   writeFileSync(
     join(dir, "vitest.config.mts"),
@@ -158,13 +162,13 @@ const future = new Date(Date.now() + 10 * 86_400_000)
 const past = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
 const trecho = "`expect(page.getByText(name)).toHaveCount(0);`";
 
-test("without an exception, the changed assertion fails", () => {
+it("without an exception, the changed assertion fails", () => {
   const r = run(repoWithAssertion());
   expect(r.status).toBe(1);
   expect(r.stderr).toContain("assertion-removed");
 });
 
-test("a valid exception lets only that line through, and says so", () => {
+it("a valid exception lets only that line through, and says so", () => {
   const dir = repoWithAssertion();
   exception(
     dir,
@@ -175,7 +179,7 @@ test("a valid exception lets only that line through, and says so", () => {
   expect(r.stdout).toContain("E1");
 });
 
-test("an expired exception does not count", () => {
+it("an expired exception does not count", () => {
   const dir = repoWithAssertion();
   exception(
     dir,
@@ -184,7 +188,7 @@ test("an expired exception does not count", () => {
   expect(run(dir).status).toBe(1);
 });
 
-test("an exception for another line or file does not count", () => {
+it("an exception for another line or file does not count", () => {
   const dir = repoWithAssertion();
   exception(
     dir,
@@ -198,7 +202,7 @@ test("an exception for another line or file does not count", () => {
   expect(run(dir).status).toBe(1);
 });
 
-test("an exception row without owner, quoted line or date still fails as new-exception", () => {
+it("an exception row without owner, quoted line or date still fails as new-exception", () => {
   const dir = repoWithAssertion();
   exception(dir, "| E1 | assertion-removed | e2e/x.spec.ts | sem trecho | | |");
   const r = run(dir);

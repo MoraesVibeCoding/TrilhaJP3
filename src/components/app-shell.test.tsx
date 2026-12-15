@@ -55,6 +55,16 @@ test("marks Projetos as current on its page (T4)", () => {
   ).toBeNull();
 });
 
+test("Conta fica na navegação, logo acima do Sair, e marca a página atual (senha, fatia 3)", () => {
+  pathname.current = "/conta";
+  render(<AppShell>x</AppShell>);
+  const link = screen.getByRole("link", { name: "Conta" });
+  expect(link.getAttribute("href")).toBe("/conta");
+  expect(link.getAttribute("aria-current")).toBe("page");
+  expect(link.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+  expect(link.closest("li")?.nextElementSibling).toBeNull();
+});
+
 test("offers a skip link to the main content", () => {
   render(<AppShell>x</AppShell>);
   const skip = screen.getByRole("link", { name: "Pular para o conteúdo" });

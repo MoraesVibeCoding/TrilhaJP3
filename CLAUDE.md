@@ -19,3 +19,7 @@ Toda decisão de design do `impeccable` (propostas, escolha entre opções, muda
 ## Qualidade
 
 Leia `CONSTRAINTS.md` antes de escrever código. Se uma checagem falhar, corrija o código; não afrouxe o limite, não pule o teste e não adicione supressão para fazer a mudança passar.
+
+## Fluxo de trabalho
+
+A skill `using-agent-skills` é o padrão de ordem e fluxo em toda tarefa: antes de começar, identifique a fase e aplique a skill correspondente (`.claude/skills/using-agent-skills/SKILL.md`), na sequência do ciclo de vida descrita lá. Decisão do Pedro em 2026-11-30.
