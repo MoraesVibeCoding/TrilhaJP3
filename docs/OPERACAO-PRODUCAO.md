@@ -108,7 +108,7 @@ Passos quando for a hora (Vercel + DNS):
 
 ## Pendências da T14 (2026-12-14)
 
-1. `trilhajp3-teste` restaurado (`ACTIVE_HEALTHY` em 2026-12-14 ~21:53 America/Sao_Paulo). Falta CI verde e merge PR #19 → #20.
+1. ~~`trilhajp3-teste` restaurado~~ + ~~CI verde + merge PR #19/#20~~ (feito ~22:50 America/Sao_Paulo).
 2. Confirmação do Pedro para `--apply` da limpeza na produção (após backup).
 3. Ensaio de rollback A → B → A (A já registrado; produção só tem deploy A — falta B).
 4. Planos Pro, domínio (acima), modelos de e-mail e (se quiser RED completo) Observability Plus.
