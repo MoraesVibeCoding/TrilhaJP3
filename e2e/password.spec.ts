@@ -28,9 +28,13 @@ test.describe("sem login", () => {
     // getByRole: o Next guarda a tela Entrar escondida depois da navegação, com outro campo E-mail.
     await page.getByRole("textbox", { name: "E-mail" }).fill(testEmail());
     await page.getByRole("button", { name: "Enviar link" }).click();
-    await expect(page.getByRole("status")).toHaveText(
-      "Se o e-mail estiver cadastrado, enviamos um link para criar uma senha nova. Ele vale por 1 hora.",
-    );
+    // filter: o Next pode expor um role=status "Rendering..." junto do notice.
+    await expect(
+      page.getByRole("status").filter({
+        hasText:
+          "Se o e-mail estiver cadastrado, enviamos um link para criar uma senha nova. Ele vale por 1 hora.",
+      }),
+    ).toBeVisible();
   });
 
   test("recuperação ponta a ponta: erros no lugar, a nova entra e a antiga não", async ({
@@ -57,9 +61,11 @@ test.describe("sem login", () => {
       await fillNew(page, NEW);
       await page.getByRole("button", { name: "Salvar senha" }).click();
       await expect(page).toHaveURL("/entrar?senha=trocada");
-      await expect(page.getByRole("status")).toHaveText(
-        "Senha trocada. Entre com a senha nova.",
-      );
+      await expect(
+        page
+          .getByRole("status")
+          .filter({ hasText: "Senha trocada. Entre com a senha nova." }),
+      ).toBeVisible();
       expect(await canSignIn(user.email, NEW)).toBe(true);
       expect(await canSignIn(user.email, user.password)).toBe(false);
     } finally {
@@ -93,9 +99,12 @@ test.describe("sem login", () => {
       await page.context().clearCookies();
       await page.goto(path);
       await expect(page).toHaveURL("/entrar?link=invalido");
-      await expect(page.getByRole("status")).toHaveText(
-        "O link venceu ou já foi usado. Peça outro em Esqueci a senha.",
-      );
+      await expect(
+        page.getByRole("status").filter({
+          hasText:
+            "O link venceu ou já foi usado. Peça outro em Esqueci a senha.",
+        }),
+      ).toBeVisible();
     } finally {
       await removeUser(user.id);
     }
@@ -129,9 +138,12 @@ test.describe("Conta", () => {
 
       await page.getByLabel("Senha atual").fill(user.password);
       await page.getByRole("button", { name: "Trocar senha" }).click();
-      await expect(page.getByRole("main").getByRole("status")).toHaveText(
-        "Senha trocada.",
-      );
+      await expect(
+        page
+          .getByRole("main")
+          .getByRole("status")
+          .filter({ hasText: "Senha trocada." }),
+      ).toBeVisible();
       await expect(page.getByLabel("Senha atual")).toHaveValue("");
       expect(await canSignIn(user.email, NEW)).toBe(true);
       expect(await canSignIn(user.email, user.password)).toBe(false);
