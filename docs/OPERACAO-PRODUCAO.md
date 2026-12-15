@@ -7,7 +7,8 @@ Atualizado em 2026-12-09. Base: `tasks/t14-spec.md`, ADR 0001, `docs/OPERACAO-BA
 | Item | Situação |
 |---|---|
 | App | `https://trilhajp3.vercel.app` (Vercel Hobby, `main`) |
-| Deploy de produção (A) | `dpl_HKjVuaBtqbwMXWzJjHbFc3E6EJnw` (`eaa7b70`, candidato a Instant Rollback) |
+| Deploy de produção (atual) | `dpl_7Sfr6NjThNULRBjfUYjdMcXzafj7` (`2737850`, tip `main` após #19/#20/#22) |
+| Deploy histórico (T13) | `dpl_HKjVuaBtqbwMXWzJjHbFc3E6EJnw` (`eaa7b70`) |
 | Banco de produção | projeto promovido `wbvucx…` (Free até o Pro) |
 | Banco de teste / CI | `trilhajp3-teste` (`xnozfv…`); restaurado **2026-12-14 ~21:53 America/Sao_Paulo** (`ACTIVE_HEALTHY`) |
 | Domínio próprio | `trilhajp3.com` — fora do merge atual; checklist abaixo quando o Pedro decidir |
@@ -24,13 +25,13 @@ Atualizado em 2026-12-09. Base: `tasks/t14-spec.md`, ADR 0001, `docs/OPERACAO-BA
 
 No Hobby, o Instant Rollback volta só ao deploy de produção **anterior**.
 
-Ensaio previsto na T14 (fatia 4), ainda pendente — ponto A já anotado acima:
+Ensaio Instant Rollback (Hobby: só o deploy de produção **anterior**) — feito em **2026-12-14 ~23:14 America/Sao_Paulo**:
 
-1. Anotar o id do deploy A (produção atual) — feito em 2026-12-09.
-2. Publicar um commit B só de documentação.
-3. Instant Rollback para A; conferir resposta HTTP, id do deploy e que o banco não mudou.
-4. Promover B de novo.
-5. Registrar data, ids e resultado neste arquivo.
+1. B (tip após merges) = `dpl_7Sfr6NjThNULRBjfUYjdMcXzafj7` (`2737850`, docs #22).
+2. A (anterior) = `dpl_3G43PDuju4etZxMsWP4Nitf2zkna` (`b00997c`, merge #20).
+3. Instant Rollback B → A: `trilhajp3.vercel.app` passou a servir A; `/entrar` HTTP 200; CSP ainda apontava para produção `wbvucx…` (banco não muda no Instant Rollback).
+4. Promoção A → B de novo (alias `trilhajp3.vercel.app` → B).
+5. Resultado: ok. Hobby não permite Instant Rollback direto para o T13 `dpl_HKjVua…` sem ser o anterior imediato.
 
 ## Migração de banco em duas etapas
 
@@ -108,7 +109,7 @@ Passos quando for a hora (Vercel + DNS):
 
 ## Pendências da T14 (2026-12-14)
 
-1. ~~`trilhajp3-teste` restaurado~~ + ~~CI verde + merge PR #19/#20~~ (feito ~22:50 America/Sao_Paulo).
+1. ~~`trilhajp3-teste` restaurado~~ + ~~CI verde + merge PR #19/#20/#22~~.
 2. Confirmação do Pedro para `--apply` da limpeza na produção (após backup).
-3. Ensaio de rollback A → B → A (A já registrado; produção só tem deploy A — falta B).
+3. ~~Ensaio Instant Rollback~~ (2026-12-14 ~23:14 America/Sao_Paulo; ids acima).
 4. Planos Pro, domínio (acima), modelos de e-mail e (se quiser RED completo) Observability Plus.

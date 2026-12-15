@@ -5,8 +5,8 @@ Atualizado em 2026-12-14 (PRs #19 e #20 mescladas; Free teste restaurado). Leia 
 ## Próxima ação
 
 1. Pedro: trocar a senha temporária pela Conta em produção (`/conta`).
-2. Pedro: confirmação explícita para limpar restos E2E em produção (`npm run cleanup:test-data` → digitar `apagar`).
-3. Ensaio Instant Rollback A → B → A (ver `docs/OPERACAO-PRODUCAO.md`).
+2. Pedro: confirmação explícita para limpar restos E2E em produção (`npm run cleanup:test-data` → digitar `apagar`). Precisa `SUPABASE_SERVICE_ROLE_KEY` + URL de produção na sessão.
+3. ~~Ensaio Instant Rollback~~ feito 2026-12-14 (ver `docs/OPERACAO-PRODUCAO.md`).
 4. Upgrade Vercel Pro + Supabase Pro; depois domínio `trilhajp3.com` e `auth:apply-templates` (fatia 4 da senha).
 5. Sem dado real da empresa antes do upgrade de planos (D1/D2).
 
