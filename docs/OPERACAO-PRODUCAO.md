@@ -9,7 +9,7 @@ Atualizado em 2026-12-09. Base: `tasks/t14-spec.md`, ADR 0001, `docs/OPERACAO-BA
 | App | `https://trilhajp3.vercel.app` (Vercel Hobby, `main`) |
 | Deploy de produção (A) | `dpl_HKjVuaBtqbwMXWzJjHbFc3E6EJnw` (`eaa7b70`, candidato a Instant Rollback) |
 | Banco de produção | projeto promovido `wbvucx…` (Free até o Pro) |
-| Banco de teste / CI | `trilhajp3-teste` (`xnozfv…`); **em 2026-12-09 pausado** (DNS ENOTFOUND) |
+| Banco de teste / CI | `trilhajp3-teste` (`xnozfv…`); restaurado **2026-12-14 ~21:53 America/Sao_Paulo** (`ACTIVE_HEALTHY`) |
 | Domínio próprio | `trilhajp3.com` — fora do merge atual; checklist abaixo quando o Pedro decidir |
 | Dado real | só depois de Vercel Pro + Supabase Pro (ADR 0001), salvo o risco aceito pelo Pedro em 2026-11-16 |
 
@@ -90,7 +90,7 @@ Detalhe e fontes: `docs/SPEC.md` seção 4.6.
 
 | Sintoma | Ação |
 |---|---|
-| CI `db` com `ENOTFOUND` no host `*.supabase.co` | **Agora:** Resume no painel Supabase do `trilhajp3-teste` **ou** `npm run db:restore-project` local (`NEXT_PUBLIC_SUPABASE_URL` do teste + `SUPABASE_ACCESS_TOKEN`). Depois re-run do CI. O workflow Actions `Restore test project` só aparece na UI depois de estar em `main` (arquivo já nas PRs; útil nas próximas pausas) |
+| CI `db` com `ENOTFOUND` no host `*.supabase.co` | Resume no painel do `trilhajp3-teste` **ou** `npm run db:restore-project` (`NEXT_PUBLIC_SUPABASE_URL` do teste + `SUPABASE_ACCESS_TOKEN`). Depois re-run do CI. Workflow Actions `Restore test project` só na UI após estar em `main` (útil nas próximas pausas). Restore feito em **2026-12-14** |
 | Prévia escrevendo em produção | Conferir variáveis da prévia — devem ser do teste |
 | App sem CSP / build falha sem URL | `NEXT_PUBLIC_SUPABASE_URL` obrigatória (CSP usa o host) |
 
@@ -106,9 +106,9 @@ Passos quando for a hora (Vercel + DNS):
 4. Conferir HTTPS e login em `/entrar` no domínio próprio.
 5. Manter `*.vercel.app` como fallback até validar.
 
-## Pendências da T14 (2026-12-11)
+## Pendências da T14 (2026-12-14)
 
-1. Reativar `trilhajp3-teste` e deixar o CI verde (`db:restore-project` ou Resume) — ainda ENOTFOUND em 2026-12-11 ~10:16 America/Sao_Paulo.
+1. `trilhajp3-teste` restaurado (`ACTIVE_HEALTHY` em 2026-12-14 ~21:53 America/Sao_Paulo). Falta CI verde e merge PR #19 → #20.
 2. Confirmação do Pedro para `--apply` da limpeza na produção (após backup).
 3. Ensaio de rollback A → B → A (A já registrado; produção só tem deploy A — falta B).
 4. Planos Pro, domínio (acima), modelos de e-mail e (se quiser RED completo) Observability Plus.

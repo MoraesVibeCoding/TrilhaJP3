@@ -1,10 +1,10 @@
 # STATUS — TrilhaJp3
 
-Atualizado em 2026-12-11 (bloqueio Free teste ainda ENOTFOUND; preços Pro e domínio revalidados; fatia 5 da senha + T14 parcial nas PRs #19/#20). Leia junto com `docs/SPEC.md` (aprovada, "DE ACORDO" do Pedro).
+Atualizado em 2026-12-14 (Free `trilhajp3-teste` restaurado via Management API; fatia 5 da senha + T14 parcial nas PRs #19/#20). Leia junto com `docs/SPEC.md` (aprovada, "DE ACORDO" do Pedro).
 
 ## Próxima ação
 
-Pedro: **Resume/Restore** do Free de teste [`trilhajp3-teste`](https://supabase.com/dashboard/project/xnozfvvpsbadsnzeddkj) (painel) **ou** `npm run db:restore-project` com `NEXT_PUBLIC_SUPABASE_URL` do teste + `SUPABASE_ACCESS_TOKEN`. Conferido **2026-12-11 ~10:16 America/Sao_Paulo**: DNS ainda ENOTFOUND; sem token no Cloud Agent. Depois o CI verde: mesclar nesta ordem PR #19 (senha/Conta) e PR #20 (cleanup T14). Pós-merge: trocar a senha temporária pela Conta em produção; com confirmação explícita, limpar restos E2E; seguir Pro Vercel/Supabase, domínio e modelos de e-mail (fatia 4). Sem dado real da empresa antes do upgrade de planos (D1/D2).
+Agente: CI verde e merge nesta ordem — PR #19 (senha/Conta) → PR #20 (cleanup T14). Free de teste [`trilhajp3-teste`](https://supabase.com/dashboard/project/xnozfvvpsbadsnzeddkj) restaurado em **2026-12-14 ~21:53 America/Sao_Paulo** (`ACTIVE_HEALTHY`, DNS `db.xnozfvvpsbadsnzeddkj.supabase.co` ok). Pós-merge: trocar a senha temporária pela Conta em produção; com confirmação explícita, limpar restos E2E; seguir Pro Vercel/Supabase, domínio e modelos de e-mail (fatia 4). Sem dado real da empresa antes do upgrade de planos (D1/D2).
 
 Contexto: app em `https://trilhajp3.vercel.app` (Vercel Hobby, produção = `main`, banco `wbvucx…`). Banco de teste `trilhajp3-teste` (`xnozfv…`); CI, prévias e sessões de nuvem usam só ele. Dependências: Next.js **16.5.1** (`next upgrade --agent=security`; `npm audit` 0 high+). Spec de senha (`tasks/senha-spec.md`): fatias 1 a 3 e 5 na PR #19; fatia 4 adiada até Supabase Pro (`supabase/templates/`). T14 parcial na PR #20 (`cleanup:test-data`, `db:restore-project`, SPEC §4.6). Operação: `docs/OPERACAO-PRODUCAO.md`.
 
