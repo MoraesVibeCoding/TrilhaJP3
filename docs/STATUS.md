@@ -1,17 +1,17 @@
 # STATUS — TrilhaJp3
 
-Atualizado em 2026-12-16 ~21:42 America/Sao_Paulo (tip de produção pós-#25). Leia junto com `docs/SPEC.md` (aprovada, "DE ACORDO" do Pedro).
+Atualizado em 2026-12-17 ~18:39 America/Sao_Paulo (inventário MCP em produção + tip pós-#26). Leia junto com `docs/SPEC.md` (aprovada, "DE ACORDO" do Pedro).
 
 ## Próxima ação
 
 1. Pedro: trocar a senha temporária pela Conta em produção (`/conta`).
-2. Pedro: limpeza E2E em **produção** (`wbvucx…`) no Mac — `npm run cleanup:test-data` (lista) e, só com a frase `autorizo cleanup:test-data --apply em produção`, o `--apply`. Precisa URL + `SUPABASE_SERVICE_ROLE_KEY` de produção na sessão do terminal.
+2. Pedro: autorizar limpeza E2E em **produção** (`wbvucx…`) com a frase exata `autorizo cleanup:test-data --apply em produção`. Inventário **2026-12-17 ~18:38 America/Sao_Paulo** (Supabase MCP): **7** empresas `E2E …@example.test` + **7** usuários `@example.test`; preservados Moraes Coding (`5d35ad87-…`) e o dono. Aplicação: agente via MCP **ou** Mac com URL + `SUPABASE_SERVICE_ROLE_KEY` de produção (`npm run cleanup:test-data -- --apply`).
 3. ~~Ensaio Instant Rollback~~ feito 2026-12-14 (ver `docs/OPERACAO-PRODUCAO.md`).
 4. ~~Limpeza E2E no banco de teste~~ feita **2026-12-16 ~20:01 America/Sao_Paulo** (`cleanup:test-data --apply` no Free `xnozfv…`; 0 restos `@example.test` depois).
 5. Upgrade Vercel Pro + Supabase Pro; depois domínio `trilhajp3.com` e `auth:apply-templates` (fatia 4 da senha).
 6. Sem dado real da empresa antes do upgrade de planos (D1/D2).
 
-Contexto: app em `https://trilhajp3.vercel.app` (Vercel Hobby, produção = `main` @ `71907ca` / deploy `dpl_CYE2xZ3…`, banco `wbvucx…`). Banco de teste `trilhajp3-teste` (`xnozfv…`) restaurado **2026-12-14**, limpo de restos E2E **2026-12-16**. Dependências: Next.js **16.5.1**; `npm audit --audit-level=high` limpo (vite 8.4.4 via #24). Spec de senha: fatias 1–3 e 5 em `main` (PR #19); fatia 4 adiada até Supabase Pro. T14: `cleanup:test-data` + `db:restore-project` em `main` (PR #20/#19); docs #23–#25. Operação: `docs/OPERACAO-PRODUCAO.md`.
+Contexto: app em `https://trilhajp3.vercel.app` (Vercel Hobby, produção = `main` @ `1e3b1d2` / deploy `dpl_5fk7Fdr…`, banco `wbvucx…`). Banco de teste `trilhajp3-teste` (`xnozfv…`) restaurado **2026-12-14**, limpo de restos E2E **2026-12-16**. Dependências: Next.js **16.5.1**; `npm audit --audit-level=high` limpo (vite 8.4.4 via #24). Spec de senha: fatias 1–3 e 5 em `main` (PR #19); fatia 4 adiada até Supabase Pro. T14: `cleanup:test-data` + `db:restore-project` em `main` (PR #20/#19); docs #23–#26. Operação: `docs/OPERACAO-PRODUCAO.md`.
 
 ## Conserto da janela (2026-11-04, PR #12)
 
@@ -72,7 +72,7 @@ TrilhaJp3 é o sistema de gestão da empresa (Moraes Coding). A v1 é o módulo 
 | PWA (T12) | Pronto, em `main` (PR #1) |
 | Endurecimento (T13) | Pronto, em `main` (PR #18) |
 | Senha / Conta / convite | Fatias 1–3 e 5 em `main` (PR #19); fatia 4 adiada (Supabase Pro) |
-| T14 produção | Parcial: restore + limpeza no teste feitos (#20/#23/#24); faltam limpeza E2E em prod (confirmação), Pro, domínio e e-mail |
+| T14 produção | Parcial: restore + limpeza no teste (#20/#23/#24); inventário prod MCP 2026-12-17 (7+7); faltam limpeza E2E em prod (frase), Pro, domínio e e-mail |
 | Next.js | 16.5.1 em `main` (upgrade de segurança; `npm audit --audit-level=high` limpo após vite 8.4.4) |
 
 Comandos: `npm run db:migrate` (aplica `supabase/migrations/` pela Management API; `--rollback <versão>` reverte), `npm run test:db`, `npm test`, `npm run test:e2e`, `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run build`.

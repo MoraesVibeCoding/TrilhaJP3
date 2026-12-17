@@ -1,13 +1,14 @@
 # Operação em produção — Trilha JP3
 
-Atualizado em 2026-12-16 ~21:42 America/Sao_Paulo. Base: `tasks/t14-spec.md`, ADR 0001, `docs/OPERACAO-BACKUP.md`, `docs/SEGURANCA.md`, conferência da seção 4.6 da `docs/SPEC.md`.
+Atualizado em 2026-12-17 ~18:39 America/Sao_Paulo. Base: `tasks/t14-spec.md`, ADR 0001, `docs/OPERACAO-BACKUP.md`, `docs/SEGURANCA.md`, conferência da seção 4.6 da `docs/SPEC.md`.
 
 ## Estado atual
 
 | Item | Situação |
 |---|---|
 | App | `https://trilhajp3.vercel.app` (Vercel Hobby, `main`) |
-| Deploy de produção (atual) | `dpl_CYE2xZ3uj7Ltgcvf4U3iX9H3it62` (`71907ca`, tip `main` após #25) |
+| Deploy de produção (atual) | `dpl_5fk7FdrwyQfcSXg64AoqmzEBcWGu` (`1e3b1d2`, tip `main` após #26) |
+| Deploy histórico (#25) | `dpl_CYE2xZ3uj7Ltgcvf4U3iX9H3it62` (`71907ca`) |
 | Deploy histórico (#24) | `dpl_9SA9svnHRhFcdjRkXNYhtY79hzS8` (`e514247`) |
 | Deploy histórico (ensaio rollback B) | `dpl_7Sfr6NjThNULRBjfUYjdMcXzafj7` (`2737850`, docs #22) |
 | Deploy histórico (T13) | `dpl_HKjVuaBtqbwMXWzJjHbFc3E6EJnw` (`eaa7b70`) |
@@ -43,9 +44,11 @@ Mudanças destrutivas no esquema: primeiro adicionar (compatível com o app anti
 
 Script: `npm run cleanup:test-data` (lista) e `npm run cleanup:test-data -- --apply` (pede `apagar`). Entra pela PR #20 (`cursor/t14-cleanup-test-data-b2ce`); nesta PR de senha o guia já aponta para o comando.
 
+Inventário de produção (`wbvucx…`) em **2026-12-17 ~18:38 America/Sao_Paulo** via Supabase MCP (só leitura): **7** empresas `E2E …@example.test` + **7** usuários `@example.test`; Moraes Coding (`5d35ad87-c91e-4d87-a95a-11d421149f19`) e o dono preservados. `--apply` só com a frase `autorizo cleanup:test-data --apply em produção` (agente via MCP ou Mac com SERVICE_ROLE de produção).
+
 1. Backup manual do banco e dos anexos (`docs/OPERACAO-BACKUP.md`).
-2. Rodar a listagem (sem apagar).
-3. Só apagar depois de digitar `apagar`.
+2. Rodar a listagem (sem apagar) — ou confiar no inventário MCP acima se a contagem ainda bater.
+3. Só apagar depois da frase de autorização (agente) ou de digitar `apagar` (script no Mac).
 4. Alvo: usuários `@example.test` e empresas que não são a Moraes Coding (e o Storage delas).
 5. Critério: 1 empresa Moraes Coding, 1 dono, zero `@example.test`.
 
@@ -109,10 +112,10 @@ Passos quando for a hora (Vercel + DNS):
 4. Conferir HTTPS e login em `/entrar` no domínio próprio.
 5. Manter `*.vercel.app` como fallback até validar.
 
-## Pendências da T14 (2026-12-16)
+## Pendências da T14 (2026-12-17)
 
 1. ~~`trilhajp3-teste` restaurado~~ + ~~CI verde + merge PR #19/#20/#22~~.
 2. ~~Limpeza E2E no banco de teste~~ (`xnozfv…`, 2026-12-16 ~20:01 America/Sao_Paulo; `cleanup:test-data --apply`; 0 restos depois).
-3. Confirmação do Pedro para `--apply` da limpeza na **produção** `wbvucx…` (após backup; no Mac com SERVICE_ROLE de produção).
+3. Confirmação do Pedro para `--apply` da limpeza na **produção** `wbvucx…` (frase; inventário MCP 2026-12-17; backup antes).
 4. ~~Ensaio Instant Rollback~~ (2026-12-14 ~23:14 America/Sao_Paulo; ids acima).
 5. Planos Pro, domínio (acima), modelos de e-mail e (se quiser RED completo) Observability Plus.
