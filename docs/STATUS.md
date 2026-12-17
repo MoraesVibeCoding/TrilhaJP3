@@ -1,6 +1,6 @@
 # STATUS — TrilhaJp3
 
-Atualizado em 2026-12-16 (limpeza E2E no banco de teste; Cloud Agent com secrets do teste). Leia junto com `docs/SPEC.md` (aprovada, "DE ACORDO" do Pedro).
+Atualizado em 2026-12-16 ~21:18 America/Sao_Paulo (tip de produção pós-#24; STATUS alinhado à senha em `main`). Leia junto com `docs/SPEC.md` (aprovada, "DE ACORDO" do Pedro).
 
 ## Próxima ação
 
@@ -11,7 +11,7 @@ Atualizado em 2026-12-16 (limpeza E2E no banco de teste; Cloud Agent com secrets
 5. Upgrade Vercel Pro + Supabase Pro; depois domínio `trilhajp3.com` e `auth:apply-templates` (fatia 4 da senha).
 6. Sem dado real da empresa antes do upgrade de planos (D1/D2).
 
-Contexto: app em `https://trilhajp3.vercel.app` (Vercel Hobby, produção = `main`, banco `wbvucx…`). Banco de teste `trilhajp3-teste` (`xnozfv…`) restaurado **2026-12-14**, limpo de restos E2E **2026-12-16**. Dependências: Next.js **16.5.1**. Spec de senha: fatias 1–3 e 5 em `main` (PR #19); fatia 4 adiada até Supabase Pro. T14: `cleanup:test-data` + `db:restore-project` em `main` (PR #20/#19). Operação: `docs/OPERACAO-PRODUCAO.md`.
+Contexto: app em `https://trilhajp3.vercel.app` (Vercel Hobby, produção = `main` @ `e514247` / deploy `dpl_9SA9svn…`, banco `wbvucx…`). Banco de teste `trilhajp3-teste` (`xnozfv…`) restaurado **2026-12-14**, limpo de restos E2E **2026-12-16**. Dependências: Next.js **16.5.1**; `npm audit --audit-level=high` limpo (vite 8.4.4 via #24). Spec de senha: fatias 1–3 e 5 em `main` (PR #19); fatia 4 adiada até Supabase Pro. T14: `cleanup:test-data` + `db:restore-project` em `main` (PR #20/#19); docs de limpeza no teste + tip em #23/#24. Operação: `docs/OPERACAO-PRODUCAO.md`.
 
 ## Conserto da janela (2026-11-04, PR #12)
 
@@ -42,7 +42,7 @@ Ver `docs/PRINCIPIOS-OBJETIVOS.md`, seção 5.
 
 ## Em uma frase
 
-TrilhaJp3 é o sistema de gestão da empresa (Moraes Coding). A v1 é o módulo Projetos e demandas. Em `main`: T0 a T13 (incluindo T5 demandas reais, marca Moraes Coding, T7–T11, T12 PWA, T13 endurecimento — PR #18). A spec de senha (Conta, Esqueci, Nova senha, convite; fatias 1–3 e 5) está na branch `claude/loving-ride-dkqizx`, com PR aberta em 2026-12-09; fatia 4 (e-mail) espera Supabase Pro. Próximo bloco: T14 restante.
+TrilhaJp3 é o sistema de gestão da empresa (Moraes Coding). A v1 é o módulo Projetos e demandas. Em `main`: T0 a T13 (incluindo T5 demandas reais, marca Moraes Coding, T7–T11, T12 PWA, T13 endurecimento — PR #18) e senha/Conta (fatias 1–3 e 5 — PR #19). Fatia 4 (e-mail) espera Supabase Pro. Próximo bloco: T14 restante (limpeza E2E em produção com confirmação, Pro, domínio, templates).
 
 ## Decisões fechadas (resumo)
 
@@ -54,7 +54,7 @@ TrilhaJp3 é o sistema de gestão da empresa (Moraes Coding). A v1 é o módulo 
 6. Varredura de segredos: recurso nativo do GitHub, não o gitleaks (exige licença para organização).
 7. Design: toda decisão de design e layout passa pela skill `impeccable`, usando o kit de marca em `docs/brand/`.
 
-## Estado do código (2026-12-09)
+## Estado do código (2026-12-16)
 
 | Item | Estado |
 |---|---|
@@ -71,9 +71,9 @@ TrilhaJp3 é o sistema de gestão da empresa (Moraes Coding). A v1 é o módulo 
 | Anexos (T11) | Pronto, em `main` (PR #17) |
 | PWA (T12) | Pronto, em `main` (PR #1) |
 | Endurecimento (T13) | Pronto, em `main` (PR #18) |
-| Senha / Conta / convite | Fatias 1–3 e 5 na PR #19 (`claude/loving-ride-dkqizx`); fatia 4 adiada (Supabase Pro) |
-| T14 produção | Parcial: restore + limpeza no teste feitos; faltam limpeza E2E em prod (confirmação), Pro, domínio e e-mail |
-| Next.js | 16.5.1 nas PRs #19/#20 (upgrade de segurança; audit limpo) |
+| Senha / Conta / convite | Fatias 1–3 e 5 em `main` (PR #19); fatia 4 adiada (Supabase Pro) |
+| T14 produção | Parcial: restore + limpeza no teste feitos (#20/#23/#24); faltam limpeza E2E em prod (confirmação), Pro, domínio e e-mail |
+| Next.js | 16.5.1 em `main` (upgrade de segurança; `npm audit --audit-level=high` limpo após vite 8.4.4) |
 
 Comandos: `npm run db:migrate` (aplica `supabase/migrations/` pela Management API; `--rollback <versão>` reverte), `npm run test:db`, `npm test`, `npm run test:e2e`, `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run build`.
 
