@@ -98,7 +98,7 @@ Detalhe e fontes: `docs/SPEC.md` seção 4.6.
 
 ## Domínio `trilhajp3.com` (quando decidir)
 
-Fora do escopo obrigatório da T14 atual. Conferido em **2026-12-11** via Vercel Domains API: **disponível**; registro 1 ano ≈ **US$ 11,90** (renovação/transferência no mesmo valor — revalidar no dia da compra).
+Fora do escopo obrigatório da T14 atual. Conferido de novo em **2026-12-16 ~21:26 America/Sao_Paulo** via Vercel Domains API: **disponível**; registro 1 ano ≈ **US$ 11,90** (renovação/transferência no mesmo valor — revalidar no dia da compra).
 
 Passos quando for a hora (Vercel + DNS):
 
