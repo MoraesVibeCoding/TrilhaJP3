@@ -1,13 +1,14 @@
 # Operação em produção — Trilha JP3
 
-Atualizado em 2026-12-09. Base: `tasks/t14-spec.md`, ADR 0001, `docs/OPERACAO-BACKUP.md`, `docs/SEGURANCA.md`, conferência da seção 4.6 da `docs/SPEC.md`.
+Atualizado em 2026-12-16 ~21:18 America/Sao_Paulo. Base: `tasks/t14-spec.md`, ADR 0001, `docs/OPERACAO-BACKUP.md`, `docs/SEGURANCA.md`, conferência da seção 4.6 da `docs/SPEC.md`.
 
 ## Estado atual
 
 | Item | Situação |
 |---|---|
 | App | `https://trilhajp3.vercel.app` (Vercel Hobby, `main`) |
-| Deploy de produção (atual) | `dpl_7Sfr6NjThNULRBjfUYjdMcXzafj7` (`2737850`, tip `main` após #19/#20/#22) |
+| Deploy de produção (atual) | `dpl_9SA9svnHRhFcdjRkXNYhtY79hzS8` (`e514247`, tip `main` após #24) |
+| Deploy histórico (ensaio rollback B) | `dpl_7Sfr6NjThNULRBjfUYjdMcXzafj7` (`2737850`, docs #22) |
 | Deploy histórico (T13) | `dpl_HKjVuaBtqbwMXWzJjHbFc3E6EJnw` (`eaa7b70`) |
 | Banco de produção | projeto promovido `wbvucx…` (Free até o Pro) |
 | Banco de teste / CI | `trilhajp3-teste` (`xnozfv…`); restaurado **2026-12-14 ~21:53 America/Sao_Paulo** (`ACTIVE_HEALTHY`) |
