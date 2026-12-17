@@ -107,9 +107,10 @@ Passos quando for a hora (Vercel + DNS):
 4. Conferir HTTPS e login em `/entrar` no domínio próprio.
 5. Manter `*.vercel.app` como fallback até validar.
 
-## Pendências da T14 (2026-12-14)
+## Pendências da T14 (2026-12-16)
 
 1. ~~`trilhajp3-teste` restaurado~~ + ~~CI verde + merge PR #19/#20/#22~~.
-2. Confirmação do Pedro para `--apply` da limpeza na produção (após backup).
-3. ~~Ensaio Instant Rollback~~ (2026-12-14 ~23:14 America/Sao_Paulo; ids acima).
-4. Planos Pro, domínio (acima), modelos de e-mail e (se quiser RED completo) Observability Plus.
+2. ~~Limpeza E2E no banco de teste~~ (`xnozfv…`, 2026-12-16 ~20:01 America/Sao_Paulo; `cleanup:test-data --apply`; 0 restos depois).
+3. Confirmação do Pedro para `--apply` da limpeza na **produção** `wbvucx…` (após backup; no Mac com SERVICE_ROLE de produção).
+4. ~~Ensaio Instant Rollback~~ (2026-12-14 ~23:14 America/Sao_Paulo; ids acima).
+5. Planos Pro, domínio (acima), modelos de e-mail e (se quiser RED completo) Observability Plus.
