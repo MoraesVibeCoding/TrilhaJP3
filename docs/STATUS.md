@@ -1,6 +1,6 @@
 # STATUS — TrilhaJp3
 
-Atualizado em 2026-12-16 ~21:18 America/Sao_Paulo (tip de produção pós-#24; STATUS alinhado à senha em `main`). Leia junto com `docs/SPEC.md` (aprovada, "DE ACORDO" do Pedro).
+Atualizado em 2026-12-16 ~21:42 America/Sao_Paulo (tip de produção pós-#25). Leia junto com `docs/SPEC.md` (aprovada, "DE ACORDO" do Pedro).
 
 ## Próxima ação
 
@@ -11,7 +11,7 @@ Atualizado em 2026-12-16 ~21:18 America/Sao_Paulo (tip de produção pós-#24; S
 5. Upgrade Vercel Pro + Supabase Pro; depois domínio `trilhajp3.com` e `auth:apply-templates` (fatia 4 da senha).
 6. Sem dado real da empresa antes do upgrade de planos (D1/D2).
 
-Contexto: app em `https://trilhajp3.vercel.app` (Vercel Hobby, produção = `main` @ `e514247` / deploy `dpl_9SA9svn…`, banco `wbvucx…`). Banco de teste `trilhajp3-teste` (`xnozfv…`) restaurado **2026-12-14**, limpo de restos E2E **2026-12-16**. Dependências: Next.js **16.5.1**; `npm audit --audit-level=high` limpo (vite 8.4.4 via #24). Spec de senha: fatias 1–3 e 5 em `main` (PR #19); fatia 4 adiada até Supabase Pro. T14: `cleanup:test-data` + `db:restore-project` em `main` (PR #20/#19); docs de limpeza no teste + tip em #23/#24. Operação: `docs/OPERACAO-PRODUCAO.md`.
+Contexto: app em `https://trilhajp3.vercel.app` (Vercel Hobby, produção = `main` @ `71907ca` / deploy `dpl_CYE2xZ3…`, banco `wbvucx…`). Banco de teste `trilhajp3-teste` (`xnozfv…`) restaurado **2026-12-14**, limpo de restos E2E **2026-12-16**. Dependências: Next.js **16.5.1**; `npm audit --audit-level=high` limpo (vite 8.4.4 via #24). Spec de senha: fatias 1–3 e 5 em `main` (PR #19); fatia 4 adiada até Supabase Pro. T14: `cleanup:test-data` + `db:restore-project` em `main` (PR #20/#19); docs #23–#25. Operação: `docs/OPERACAO-PRODUCAO.md`.
 
 ## Conserto da janela (2026-11-04, PR #12)
 
