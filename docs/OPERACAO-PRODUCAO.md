@@ -1,13 +1,14 @@
 # Operação em produção — Trilha JP3
 
-Atualizado em 2026-12-17 ~19:00 America/Sao_Paulo. Base: `tasks/t14-spec.md`, ADR 0001, `docs/OPERACAO-BACKUP.md`, `docs/SEGURANCA.md`, conferência da seção 4.6 da `docs/SPEC.md`.
+Atualizado em 2026-12-17 ~23:01 America/Sao_Paulo. Base: `tasks/t14-spec.md`, ADR 0001, `docs/OPERACAO-BACKUP.md`, `docs/SEGURANCA.md`, conferência da seção 4.6 da `docs/SPEC.md`.
 
 ## Estado atual
 
 | Item | Situação |
 |---|---|
 | App | `https://trilhajp3.vercel.app` (Vercel Hobby, `main`) |
-| Deploy de produção (atual) | `dpl_5fk7FdrwyQfcSXg64AoqmzEBcWGu` (`1e3b1d2`, tip `main` após #26) |
+| Deploy de produção (atual) | `dpl_JejNnMqxbeREcwy1caLQmsXa6WBU` (`6ddf787`, tip `main` após #27) |
+| Deploy histórico (#26) | `dpl_5fk7FdrwyQfcSXg64AoqmzEBcWGu` (`1e3b1d2`) |
 | Deploy histórico (#25) | `dpl_CYE2xZ3uj7Ltgcvf4U3iX9H3it62` (`71907ca`) |
 | Deploy histórico (#24) | `dpl_9SA9svnHRhFcdjRkXNYhtY79hzS8` (`e514247`) |
 | Deploy histórico (ensaio rollback B) | `dpl_7Sfr6NjThNULRBjfUYjdMcXzafj7` (`2737850`, docs #22) |
@@ -100,7 +101,7 @@ Detalhe e fontes: `docs/SPEC.md` seção 4.6.
 
 ## Domínio `trilhajp3.com` (quando decidir)
 
-Fora do escopo obrigatório da T14 atual. Conferido de novo em **2026-12-16 ~21:26 America/Sao_Paulo** via Vercel Domains API: **disponível**; registro 1 ano ≈ **US$ 11,90** (renovação/transferência no mesmo valor — revalidar no dia da compra).
+Fora do escopo obrigatório da T14 atual. Conferido de novo em **2026-12-17 ~23:01 America/Sao_Paulo** via Vercel Domains API: **disponível**; registro 1 ano ≈ **US$ 11,90** (renovação/transferência no mesmo valor — revalidar no dia da compra).
 
 Passos quando for a hora (Vercel + DNS):
 
@@ -114,6 +115,7 @@ Passos quando for a hora (Vercel + DNS):
 
 1. ~~`trilhajp3-teste` restaurado~~ + ~~CI verde + merge PR #19/#20/#22~~.
 2. ~~Limpeza E2E no banco de teste~~ (`xnozfv…`, 2026-12-16 ~20:01 America/Sao_Paulo; `cleanup:test-data --apply`; 0 restos depois).
-3. ~~Limpeza E2E em produção~~ (`wbvucx…`, 2026-12-17 ~19:00 America/Sao_Paulo; MCP; 0 restos).
+3. ~~Limpeza E2E em produção~~ (`wbvucx…`, 2026-12-17 ~19:00 America/Sao_Paulo; MCP; 0 restos; recheck ~23:01).
 4. ~~Ensaio Instant Rollback~~ (2026-12-14 ~23:14 America/Sao_Paulo; ids acima).
-5. Planos Pro, domínio (acima), modelos de e-mail e (se quiser RED completo) Observability Plus.
+5. ~~Docs inventário + limpeza (#27)~~ mesclado ~22:58 America/Sao_Paulo (`6ddf787` / `dpl_JejNnMqx…`).
+6. Planos Pro, domínio (acima), modelos de e-mail e (se quiser RED completo) Observability Plus.
