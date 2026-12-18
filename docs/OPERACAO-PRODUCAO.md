@@ -1,6 +1,6 @@
 # Operação em produção — Trilha JP3
 
-Atualizado em 2026-12-17 ~23:16 America/Sao_Paulo. Base: `tasks/t14-spec.md`, ADR 0001, `docs/OPERACAO-BACKUP.md`, `docs/SEGURANCA.md`, conferência da seção 4.6 da `docs/SPEC.md`.
+Atualizado em 2026-12-17 ~23:56 America/Sao_Paulo. Base: `tasks/t14-spec.md`, ADR 0001, `docs/OPERACAO-BACKUP.md`, `docs/SEGURANCA.md`, conferência da seção 4.6 da `docs/SPEC.md`.
 
 ## Estado atual
 
@@ -70,11 +70,12 @@ Inventário pré-limpeza (`wbvucx…`, **2026-12-17 ~18:38 America/Sao_Paulo**, 
 
 Arquivos prontos em `supabase/templates/` (`recovery.html`, `invite.html`) com `SiteURL` + `TokenHash`. Fonte: [Email templates](https://supabase.com/docs/guides/auth/auth-email-templates) (Management API `PATCH /v1/projects/{ref}/config/auth`).
 
-Conferido **2026-12-17 ~23:16 America/Sao_Paulo** com o `SUPABASE_ACCESS_TOKEN` do ambiente de nuvem:
+Conferido **2026-12-17 ~23:16–23:56 America/Sao_Paulo** com o `SUPABASE_ACCESS_TOKEN` do ambiente de nuvem:
 
 1. `GET /v1/projects` lista **só** `trilhajp3-teste` (`xnozfv…`).
 2. Auth do teste: `site_url=http://localhost:3000`, `uri_allow_list` vazio, assuntos ainda default (`Reset your password` / `You've been invited`); `password_hibp_enabled=false` (exige Pro).
 3. Auth de produção (`wbvucx…`): **403** (sem privilégio neste token). SQL via Supabase MCP na produção continua ok; Management API Auth da produção **não**.
+4. `npm run auth:apply-templates` no Free (`xnozfv…`, ~23:56): **rejeitado** — *"Email template modification is not available for free tier projects using the default email provider. Please upgrade your plan or configure a custom SMTP provider"*. Caminhos: Supabase Pro (preferido, D1/D2 + HIBP) **ou** SMTP custom no Free (só desbloqueia templates; não substitui Pro para dado real).
 
 1. Nos **dois** projetos (produção `wbvucx…` e teste `xnozfv…`), com `SUPABASE_ACCESS_TOKEN` que alcance o projeto alvo e a URL correspondente:
    ```bash
