@@ -1,17 +1,18 @@
 # STATUS — TrilhaJp3
 
-Atualizado em 2026-12-17 ~19:00 America/Sao_Paulo (limpeza E2E em produção aplicada). Leia junto com `docs/SPEC.md` (aprovada, "DE ACORDO" do Pedro).
+Atualizado em 2026-12-17 ~23:01 America/Sao_Paulo (tip pós-#27 + rechecagem limpeza). Leia junto com `docs/SPEC.md` (aprovada, "DE ACORDO" do Pedro).
 
 ## Próxima ação
 
 1. Pedro: trocar a senha temporária pela Conta em produção (`/conta`).
-2. ~~Limpeza E2E em produção~~ feita **2026-12-17 ~19:00 America/Sao_Paulo** (Pedro escolheu opção 1; Supabase MCP em `wbvucx…`): apagadas **7** empresas E2E + **7** `@example.test`; restam 1 Moraes Coding + 1 dono + 0 anexos E2E.
+2. ~~Limpeza E2E em produção~~ feita **2026-12-17 ~19:00 America/Sao_Paulo** (Pedro escolheu opção 1; Supabase MCP em `wbvucx…`): apagadas **7** empresas E2E + **7** `@example.test`; restam 1 Moraes Coding + 1 dono + 0 anexos E2E. Rechecagem **~23:01**: 1 org, 1 user, 0 `@example.test`.
 3. ~~Ensaio Instant Rollback~~ feito 2026-12-14 (ver `docs/OPERACAO-PRODUCAO.md`).
 4. ~~Limpeza E2E no banco de teste~~ feita **2026-12-16 ~20:01 America/Sao_Paulo** (`cleanup:test-data --apply` no Free `xnozfv…`; 0 restos `@example.test` depois).
-5. Upgrade Vercel Pro + Supabase Pro; depois domínio `trilhajp3.com` e `auth:apply-templates` (fatia 4 da senha).
-6. Sem dado real da empresa antes do upgrade de planos (D1/D2).
+5. ~~Docs inventário + limpeza~~ mesclados em **#27** (`6ddf787`, ~22:58 America/Sao_Paulo).
+6. Upgrade Vercel Pro + Supabase Pro; depois domínio `trilhajp3.com` e `auth:apply-templates` (fatia 4 da senha).
+7. Sem dado real da empresa antes do upgrade de planos (D1/D2).
 
-Contexto: app em `https://trilhajp3.vercel.app` (Vercel Hobby, produção = `main` @ `1e3b1d2` / deploy `dpl_5fk7Fdr…`, banco `wbvucx…`). Banco de teste `trilhajp3-teste` (`xnozfv…`) restaurado **2026-12-14**, limpo de restos E2E **2026-12-16**. Dependências: Next.js **16.5.1**; `npm audit --audit-level=high` limpo (vite 8.4.4 via #24). Spec de senha: fatias 1–3 e 5 em `main` (PR #19); fatia 4 adiada até Supabase Pro. T14: `cleanup:test-data` + `db:restore-project` em `main` (PR #20/#19); docs #23–#26. Operação: `docs/OPERACAO-PRODUCAO.md`.
+Contexto: app em `https://trilhajp3.vercel.app` (Vercel Hobby, produção = `main` @ `6ddf787` / deploy `dpl_JejNnMqx…`, banco `wbvucx…`). Banco de teste `trilhajp3-teste` (`xnozfv…`) restaurado **2026-12-14**, limpo de restos E2E **2026-12-16**. Dependências: Next.js **16.5.1**; `npm audit --audit-level=high` limpo (vite 8.4.4 via #24). Spec de senha: fatias 1–3 e 5 em `main` (PR #19); fatia 4 adiada até Supabase Pro. T14: limpeza prod MCP + docs #23–#27. Operação: `docs/OPERACAO-PRODUCAO.md`.
 
 ## Conserto da janela (2026-11-04, PR #12)
 
@@ -91,9 +92,9 @@ Comandos: `npm run db:migrate` (aplica `supabase/migrations/` pela Management AP
    - o teste de restauração do banco e dos anexos ainda não rodou: depende do computador do Pedro;
    - na T14, conferir quais métricas o painel da Vercel mostra sem o Observability Plus;
    - 17 anexos órfãos de execuções antigas do E2E foram removidos do projeto de teste em 2026-11-15, a pedido do Pedro.
-9. **Senha, 2026-12-09:** fatia 4 (aplicar modelos em `supabase/templates/` nos 2 projetos Auth) bloqueada no plano gratuito. PR de senha aguarda merge. Troca da senha temporária do Pedro: página Conta após o merge.
-10. **T14 restante (aguarda decisão do Pedro):** limpeza dos restos E2E na produção (só com confirmação explícita); upgrade Vercel Pro e Supabase Pro antes de dado real; domínio `trilhajp3.com`; fatias restantes do `tasks/t14-spec.md`. Rascunho em `docs/OPERACAO-PRODUCAO.md`.
-11. **CI 2026-12-09:** job `db` vermelho por `trilhajp3-teste` pausado (`xnozfvvpsbadsnzeddkj.supabase.co`). Não é regressão da PR de senha.
+9. **Senha:** fatias 1–3 e 5 em `main` (PR #19, 2026-12-15). Fatia 4 (aplicar modelos em `supabase/templates/` nos 2 projetos Auth) bloqueada no plano gratuito até Supabase Pro. Troca da senha temporária do Pedro: página Conta (`/conta`).
+10. **T14 restante (bloqueio Pro):** limpeza E2E produção feita 2026-12-17; faltam upgrade Vercel Pro + Supabase Pro (antes de dado real), domínio `trilhajp3.com` (ainda disponível, US$ 11,90/ano — recheck 2026-12-17 ~23:01 America/Sao_Paulo) e `auth:apply-templates`. Ver `docs/OPERACAO-PRODUCAO.md`.
+11. **CI / banco de teste:** `trilhajp3-teste` restaurado 2026-12-14 (`ACTIVE_HEALTHY`); limpeza E2E teste 2026-12-16.
 
 ## Notas de ambiente
 
