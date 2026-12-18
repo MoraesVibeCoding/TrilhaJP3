@@ -151,6 +151,10 @@ for (const theme of themes) {
         await page.goto("/entrar/esqueci");
         await page.getByLabel("E-mail").fill("ninguem@example.test");
         await page.getByRole("button", { name: "Enviar link" }).click();
+        // O Next pode expor um role=status "Rendering..." junto do notice.
+        await expect(
+          page.locator('[data-indicator-status="true"]'),
+        ).toHaveCount(0);
         await expect(page.getByRole("status")).not.toBeEmpty();
         expect(await scan(page)).toEqual([]);
       });

@@ -1,13 +1,14 @@
 # Operação em produção — Trilha JP3
 
-Atualizado em 2026-12-17 ~23:01 America/Sao_Paulo. Base: `tasks/t14-spec.md`, ADR 0001, `docs/OPERACAO-BACKUP.md`, `docs/SEGURANCA.md`, conferência da seção 4.6 da `docs/SPEC.md`.
+Atualizado em 2026-12-17 ~23:16 America/Sao_Paulo. Base: `tasks/t14-spec.md`, ADR 0001, `docs/OPERACAO-BACKUP.md`, `docs/SEGURANCA.md`, conferência da seção 4.6 da `docs/SPEC.md`.
 
 ## Estado atual
 
 | Item | Situação |
 |---|---|
 | App | `https://trilhajp3.vercel.app` (Vercel Hobby, `main`) |
-| Deploy de produção (atual) | `dpl_JejNnMqxbeREcwy1caLQmsXa6WBU` (`6ddf787`, tip `main` após #27) |
+| Deploy de produção (atual) | `dpl_2LxAYbF6Kq16DYzuE1e3oWBWRYM1` (`085c21d`, tip `main` após #28) |
+| Deploy histórico (#27) | `dpl_JejNnMqxbeREcwy1caLQmsXa6WBU` (`6ddf787`) |
 | Deploy histórico (#26) | `dpl_5fk7FdrwyQfcSXg64AoqmzEBcWGu` (`1e3b1d2`) |
 | Deploy histórico (#25) | `dpl_CYE2xZ3uj7Ltgcvf4U3iX9H3it62` (`71907ca`) |
 | Deploy histórico (#24) | `dpl_9SA9svnHRhFcdjRkXNYhtY79hzS8` (`e514247`) |
@@ -67,17 +68,23 @@ Inventário pré-limpeza (`wbvucx…`, **2026-12-17 ~18:38 America/Sao_Paulo**, 
 
 ## Modelos de e-mail (após Supabase Pro)
 
-Arquivos prontos em `supabase/templates/` (`recovery.html`, `invite.html`). Fonte: [Email templates](https://supabase.com/docs/guides/auth/auth-email-templates) (Management API `PATCH /v1/projects/{ref}/config/auth`).
+Arquivos prontos em `supabase/templates/` (`recovery.html`, `invite.html`) com `SiteURL` + `TokenHash`. Fonte: [Email templates](https://supabase.com/docs/guides/auth/auth-email-templates) (Management API `PATCH /v1/projects/{ref}/config/auth`).
 
-1. Nos **dois** projetos (produção `wbvucx…` e teste `xnozfv…`), com `SUPABASE_ACCESS_TOKEN` e a URL do projeto alvo:
+Conferido **2026-12-17 ~23:16 America/Sao_Paulo** com o `SUPABASE_ACCESS_TOKEN` do ambiente de nuvem:
+
+1. `GET /v1/projects` lista **só** `trilhajp3-teste` (`xnozfv…`).
+2. Auth do teste: `site_url=http://localhost:3000`, `uri_allow_list` vazio, assuntos ainda default (`Reset your password` / `You've been invited`); `password_hibp_enabled=false` (exige Pro).
+3. Auth de produção (`wbvucx…`): **403** (sem privilégio neste token). SQL via Supabase MCP na produção continua ok; Management API Auth da produção **não**.
+
+1. Nos **dois** projetos (produção `wbvucx…` e teste `xnozfv…`), com `SUPABASE_ACCESS_TOKEN` que alcance o projeto alvo e a URL correspondente:
    ```bash
    export NEXT_PUBLIC_SUPABASE_URL='https://….supabase.co'
    export SUPABASE_ACCESS_TOKEN='sbp_…'
    npm run auth:apply-templates
    ```
-   Alternativa: Auth → Email Templates no painel.
+   Alternativa (produção, se o token do agente continuar sem acesso): Auth → Email Templates no painel.
 2. O script aplica: **Reset password** (`recovery.html`, assunto `Crie uma senha nova no TrilhaJp3`) e **Invite user** (`invite.html`, assunto `Seu acesso ao TrilhaJp3`), via `PATCH /v1/projects/{ref}/config/auth`.
-3. Conferir Site URL e redirect allow list apontando para o app (`https://trilhajp3.vercel.app` na produção; URL de prévia/teste no projeto de teste).
+3. Conferir Site URL e redirect allow list apontando para o app (`https://trilhajp3.vercel.app` na produção; URL de prévia/teste no projeto de teste — hoje o teste ainda está em `localhost:3000`).
 4. Só depois disso o fluxo real de "Esqueci a senha" / convite por e-mail fecha ponta a ponta (até lá, Conta logada e E2E com `generateLink`).
 
 ## Métricas e logs (conferido 2026-12-09)
@@ -117,5 +124,6 @@ Passos quando for a hora (Vercel + DNS):
 2. ~~Limpeza E2E no banco de teste~~ (`xnozfv…`, 2026-12-16 ~20:01 America/Sao_Paulo; `cleanup:test-data --apply`; 0 restos depois).
 3. ~~Limpeza E2E em produção~~ (`wbvucx…`, 2026-12-17 ~19:00 America/Sao_Paulo; MCP; 0 restos; recheck ~23:01).
 4. ~~Ensaio Instant Rollback~~ (2026-12-14 ~23:14 America/Sao_Paulo; ids acima).
-5. ~~Docs inventário + limpeza (#27)~~ mesclado ~22:58 America/Sao_Paulo (`6ddf787` / `dpl_JejNnMqx…`).
-6. Planos Pro, domínio (acima), modelos de e-mail e (se quiser RED completo) Observability Plus.
+5. ~~Docs inventário + limpeza (#27)~~ mesclado ~22:58 America/Sao_Paulo; ~~tip (#28)~~ ~23:15 (`085c21d` / `dpl_2LxAYbF…`).
+6. Planos Pro, domínio (acima), modelos de e-mail (com token/painel Auth em `wbvucx…`) e (se quiser RED completo) Observability Plus.
+7. ~~Cabeçalhos T13 em produção~~ conferidos ~23:16: `/entrar` 200, CSP → `wbvucx…`, HSTS + `nosniff`.
