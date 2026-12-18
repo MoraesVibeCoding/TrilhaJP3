@@ -151,7 +151,13 @@ for (const theme of themes) {
         await page.goto("/entrar/esqueci");
         await page.getByLabel("E-mail").fill("ninguem@example.test");
         await page.getByRole("button", { name: "Enviar link" }).click();
-        await expect(page.getByRole("status")).not.toBeEmpty();
+        // filter: o Next pode expor um role=status "Rendering..." junto do notice.
+        await expect(
+          page.getByRole("status").filter({
+            hasText:
+              "Se o e-mail estiver cadastrado, enviamos um link para criar uma senha nova. Ele vale por 1 hora.",
+          }),
+        ).toBeVisible();
         expect(await scan(page)).toEqual([]);
       });
 
