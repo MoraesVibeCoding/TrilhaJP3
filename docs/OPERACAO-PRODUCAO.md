@@ -1,6 +1,6 @@
 # Operação em produção — Trilha JP3
 
-Atualizado em 2026-12-17 ~23:56 America/Sao_Paulo. Base: `tasks/t14-spec.md`, ADR 0001, `docs/OPERACAO-BACKUP.md`, `docs/SEGURANCA.md`, conferência da seção 4.6 da `docs/SPEC.md`.
+Atualizado em 2026-12-22 ~03:05 America/Sao_Paulo. Base: `tasks/t14-spec.md`, ADR 0001, `docs/OPERACAO-BACKUP.md`, `docs/SEGURANCA.md`, conferência da seção 4.6 da `docs/SPEC.md`.
 
 ## Estado atual
 
@@ -62,11 +62,11 @@ Inventário pré-limpeza (`wbvucx…`, **2026-12-17 ~18:38 America/Sao_Paulo**, 
 2. Ligar proteção contra senha vazada (S3 em `docs/SEGURANCA.md`; exige Supabase Pro).
 3. Conferir backup diário do Pro.
 4. Rodar o teste de restauração do banco e dos anexos no computador do Pedro.
-5. Aplicar os modelos de e-mail (abaixo) nos dois projetos Auth — fatia 4 da spec de senha (após Supabase Pro): `npm run auth:apply-templates`.
+5. Aplicar os modelos de e-mail (abaixo) nos dois projetos Auth — fatia 4 da spec de senha: `npm run auth:apply-templates`. No Free, ligar SMTP custom antes (`npm run auth:configure-smtp`); Pro continua obrigatório antes de dado real.
 6. Trocar qualquer senha temporária pela página Conta (`/conta`), depois do merge desta PR de senha.
 7. Considerar Observability Plus se o RED por rota for necessário (Hobby: logs 1 h; ver `docs/SPEC.md` §4.6).
 
-## Modelos de e-mail (após Supabase Pro)
+## Modelos de e-mail (Pro ou SMTP custom no Free)
 
 Arquivos prontos em `supabase/templates/` (`recovery.html`, `invite.html`) com `SiteURL` + `TokenHash`. Fonte: [Email templates](https://supabase.com/docs/guides/auth/auth-email-templates) (Management API `PATCH /v1/projects/{ref}/config/auth`).
 
@@ -76,6 +76,7 @@ Conferido **2026-12-17 ~23:16–23:56 America/Sao_Paulo** com o `SUPABASE_ACCESS
 2. Auth do teste: `site_url=http://localhost:3000`, `uri_allow_list` vazio, assuntos ainda default (`Reset your password` / `You've been invited`); `password_hibp_enabled=false` (exige Pro).
 3. Auth de produção (`wbvucx…`): **403** (sem privilégio neste token). SQL via Supabase MCP na produção continua ok; Management API Auth da produção **não**.
 4. `npm run auth:apply-templates` no Free (`xnozfv…`, ~23:56): **rejeitado** — *"Email template modification is not available for free tier projects using the default email provider. Please upgrade your plan or configure a custom SMTP provider"*. Caminhos: Supabase Pro (preferido, D1/D2 + HIBP) **ou** SMTP custom no Free (só desbloqueia templates; não substitui Pro para dado real).
+5. **2026-12-22:** Pedro escolheu SMTP custom no Free, provedor Resend. Comando: `npm run auth:configure-smtp` (`RESEND_API_KEY`; From padrão de teste `onboarding@resend.dev`). Aplicar no teste primeiro; produção ainda exige token/painel Auth em `wbvucx…`. Sem domínio verificado, o Resend só entrega no e-mail da conta.
 
 1. Nos **dois** projetos (produção `wbvucx…` e teste `xnozfv…`), com `SUPABASE_ACCESS_TOKEN` que alcance o projeto alvo e a URL correspondente:
    ```bash
