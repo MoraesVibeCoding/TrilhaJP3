@@ -1,6 +1,6 @@
 # STATUS — TrilhaJp3
 
-Atualizado em 2026-12-22 ~03:05 America/Sao_Paulo (SMTP Resend no Free; key pendente). Leia junto com `docs/SPEC.md` (aprovada, "DE ACORDO" do Pedro).
+Atualizado em 2026-12-23 ~06:31 America/Sao_Paulo (tip de produção pós-#30; SMTP Resend ainda sem key). Leia junto com `docs/SPEC.md` (aprovada, "DE ACORDO" do Pedro).
 
 ## Próxima ação
 
@@ -13,7 +13,7 @@ Atualizado em 2026-12-22 ~03:05 America/Sao_Paulo (SMTP Resend no Free; key pend
 7. Para aplicar templates em **produção** (`wbvucx…`): o `SUPABASE_ACCESS_TOKEN` deste ambiente só lista o projeto de **teste** (`xnozfv…`; GET Auth prod → 403). Precisa token com acesso ao projeto de produção **ou** aplicar no painel Auth → Email Templates.
 8. Sem dado real da empresa antes do upgrade de planos (D1/D2).
 
-Contexto: app em `https://trilhajp3.vercel.app` (Vercel Hobby, produção = `main` @ `085c21d` / deploy `dpl_2LxAYbF…`, banco `wbvucx…`). `/entrar` HTTP 200 com CSP apontando para `wbvucx…` (conferido ~23:16). Banco de teste `trilhajp3-teste` (`xnozfv…`) restaurado **2026-12-14**, limpo de restos E2E **2026-12-16**; Auth teste: `site_url=http://localhost:3000`, assuntos de e-mail ainda default. Dependências: Next.js **16.5.1**. Spec de senha: fatias 1–3 e 5 em `main` (PR #19); fatia 4 pelo caminho SMTP Resend no Free (escolha **2026-12-22**), ainda sem key. T14: limpeza prod MCP + docs #23–#28. Operação: `docs/OPERACAO-PRODUCAO.md`.
+Contexto: app em `https://trilhajp3.vercel.app` (Vercel Hobby, produção = `main` @ `1091a7e` / deploy `dpl_BGMvXm7n…`, banco `wbvucx…`). `/entrar` HTTP 200 com CSP apontando para `wbvucx…` (conferido **2026-12-23 ~06:31 America/Sao_Paulo**). Banco de teste `trilhajp3-teste` (`xnozfv…`) restaurado **2026-12-14**, limpo de restos E2E **2026-12-16**; Auth teste: `site_url=http://localhost:3000`, assuntos de e-mail ainda default. Dependências: Next.js **16.5.1**. Spec de senha: fatias 1–3 e 5 em `main` (PR #19); fatia 4 pelo caminho SMTP Resend no Free (escolha **2026-12-22**), ainda sem key. T14: limpeza prod MCP + docs #23–#28. Operação: `docs/OPERACAO-PRODUCAO.md`.
 
 ## Conserto da janela (2026-11-04, PR #12)
 

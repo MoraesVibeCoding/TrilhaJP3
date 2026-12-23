@@ -1,13 +1,15 @@
 # Operação em produção — Trilha JP3
 
-Atualizado em 2026-12-22 ~03:05 America/Sao_Paulo. Base: `tasks/t14-spec.md`, ADR 0001, `docs/OPERACAO-BACKUP.md`, `docs/SEGURANCA.md`, conferência da seção 4.6 da `docs/SPEC.md`.
+Atualizado em 2026-12-23 ~06:31 America/Sao_Paulo. Base: `tasks/t14-spec.md`, ADR 0001, `docs/OPERACAO-BACKUP.md`, `docs/SEGURANCA.md`, conferência da seção 4.6 da `docs/SPEC.md`.
 
 ## Estado atual
 
 | Item | Situação |
 |---|---|
 | App | `https://trilhajp3.vercel.app` (Vercel Hobby, `main`) |
-| Deploy de produção (atual) | `dpl_2LxAYbF6Kq16DYzuE1e3oWBWRYM1` (`085c21d`, tip `main` após #28) |
+| Deploy de produção (atual) | `dpl_BGMvXm7nP5fBPegaqEFPAUxfdgT3` (`1091a7e`, tip `main` após #30) |
+| Deploy histórico (#29) | `dpl_4ex7oMFZ3Rna69u1RWBbB7kzotv2` (`d803f0e`) |
+| Deploy histórico (#28) | `dpl_2LxAYbF6Kq16DYzuE1e3oWBWRYM1` (`085c21d`) |
 | Deploy histórico (#27) | `dpl_JejNnMqxbeREcwy1caLQmsXa6WBU` (`6ddf787`) |
 | Deploy histórico (#26) | `dpl_5fk7FdrwyQfcSXg64AoqmzEBcWGu` (`1e3b1d2`) |
 | Deploy histórico (#25) | `dpl_CYE2xZ3uj7Ltgcvf4U3iX9H3it62` (`71907ca`) |
@@ -128,4 +130,4 @@ Passos quando for a hora (Vercel + DNS):
 4. ~~Ensaio Instant Rollback~~ (2026-12-14 ~23:14 America/Sao_Paulo; ids acima).
 5. ~~Docs inventário + limpeza (#27)~~ mesclado ~22:58 America/Sao_Paulo; ~~tip (#28)~~ ~23:15 (`085c21d` / `dpl_2LxAYbF…`).
 6. Planos Pro, domínio (acima), modelos de e-mail (com token/painel Auth em `wbvucx…`) e (se quiser RED completo) Observability Plus.
-7. ~~Cabeçalhos T13 em produção~~ conferidos ~23:16: `/entrar` 200, CSP → `wbvucx…`, HSTS + `nosniff`.
+7. ~~Cabeçalhos T13 em produção~~ conferidos **2026-12-23 ~06:31 America/Sao_Paulo**: `/entrar` 200, CSP → `wbvucx…`, HSTS + `nosniff`.
