@@ -1,13 +1,15 @@
 # Operação em produção — Trilha JP3
 
-Atualizado em 2026-12-17 ~23:56 America/Sao_Paulo. Base: `tasks/t14-spec.md`, ADR 0001, `docs/OPERACAO-BACKUP.md`, `docs/SEGURANCA.md`, conferência da seção 4.6 da `docs/SPEC.md`.
+Atualizado em 2026-12-23 ~06:31 America/Sao_Paulo. Base: `tasks/t14-spec.md`, ADR 0001, `docs/OPERACAO-BACKUP.md`, `docs/SEGURANCA.md`, conferência da seção 4.6 da `docs/SPEC.md`.
 
 ## Estado atual
 
 | Item | Situação |
 |---|---|
 | App | `https://trilhajp3.vercel.app` (Vercel Hobby, `main`) |
-| Deploy de produção (atual) | `dpl_2LxAYbF6Kq16DYzuE1e3oWBWRYM1` (`085c21d`, tip `main` após #28) |
+| Deploy de produção (atual) | `dpl_BGMvXm7nP5fBPegaqEFPAUxfdgT3` (`1091a7e`, tip `main` após #30) |
+| Deploy histórico (#29) | `dpl_4ex7oMFZ3Rna69u1RWBbB7kzotv2` (`d803f0e`) |
+| Deploy histórico (#28) | `dpl_2LxAYbF6Kq16DYzuE1e3oWBWRYM1` (`085c21d`) |
 | Deploy histórico (#27) | `dpl_JejNnMqxbeREcwy1caLQmsXa6WBU` (`6ddf787`) |
 | Deploy histórico (#26) | `dpl_5fk7FdrwyQfcSXg64AoqmzEBcWGu` (`1e3b1d2`) |
 | Deploy histórico (#25) | `dpl_CYE2xZ3uj7Ltgcvf4U3iX9H3it62` (`71907ca`) |
@@ -62,11 +64,11 @@ Inventário pré-limpeza (`wbvucx…`, **2026-12-17 ~18:38 America/Sao_Paulo**, 
 2. Ligar proteção contra senha vazada (S3 em `docs/SEGURANCA.md`; exige Supabase Pro).
 3. Conferir backup diário do Pro.
 4. Rodar o teste de restauração do banco e dos anexos no computador do Pedro.
-5. Aplicar os modelos de e-mail (abaixo) nos dois projetos Auth — fatia 4 da spec de senha (após Supabase Pro): `npm run auth:apply-templates`.
+5. Aplicar os modelos de e-mail (abaixo) nos dois projetos Auth — fatia 4 da spec de senha: `npm run auth:apply-templates`. No Free, ligar SMTP custom antes (`npm run auth:configure-smtp`); Pro continua obrigatório antes de dado real.
 6. Trocar qualquer senha temporária pela página Conta (`/conta`), depois do merge desta PR de senha.
 7. Considerar Observability Plus se o RED por rota for necessário (Hobby: logs 1 h; ver `docs/SPEC.md` §4.6).
 
-## Modelos de e-mail (após Supabase Pro)
+## Modelos de e-mail (Pro ou SMTP custom no Free)
 
 Arquivos prontos em `supabase/templates/` (`recovery.html`, `invite.html`) com `SiteURL` + `TokenHash`. Fonte: [Email templates](https://supabase.com/docs/guides/auth/auth-email-templates) (Management API `PATCH /v1/projects/{ref}/config/auth`).
 
@@ -76,6 +78,7 @@ Conferido **2026-12-17 ~23:16–23:56 America/Sao_Paulo** com o `SUPABASE_ACCESS
 2. Auth do teste: `site_url=http://localhost:3000`, `uri_allow_list` vazio, assuntos ainda default (`Reset your password` / `You've been invited`); `password_hibp_enabled=false` (exige Pro).
 3. Auth de produção (`wbvucx…`): **403** (sem privilégio neste token). SQL via Supabase MCP na produção continua ok; Management API Auth da produção **não**.
 4. `npm run auth:apply-templates` no Free (`xnozfv…`, ~23:56): **rejeitado** — *"Email template modification is not available for free tier projects using the default email provider. Please upgrade your plan or configure a custom SMTP provider"*. Caminhos: Supabase Pro (preferido, D1/D2 + HIBP) **ou** SMTP custom no Free (só desbloqueia templates; não substitui Pro para dado real).
+5. **2026-12-22:** Pedro escolheu SMTP custom no Free, provedor Resend. Comando: `npm run auth:configure-smtp` (`RESEND_API_KEY`; From padrão de teste `onboarding@resend.dev`). Aplicar no teste primeiro; produção ainda exige token/painel Auth em `wbvucx…`. Sem domínio verificado, o Resend só entrega no e-mail da conta.
 
 1. Nos **dois** projetos (produção `wbvucx…` e teste `xnozfv…`), com `SUPABASE_ACCESS_TOKEN` que alcance o projeto alvo e a URL correspondente:
    ```bash
@@ -127,4 +130,4 @@ Passos quando for a hora (Vercel + DNS):
 4. ~~Ensaio Instant Rollback~~ (2026-12-14 ~23:14 America/Sao_Paulo; ids acima).
 5. ~~Docs inventário + limpeza (#27)~~ mesclado ~22:58 America/Sao_Paulo; ~~tip (#28)~~ ~23:15 (`085c21d` / `dpl_2LxAYbF…`).
 6. Planos Pro, domínio (acima), modelos de e-mail (com token/painel Auth em `wbvucx…`) e (se quiser RED completo) Observability Plus.
-7. ~~Cabeçalhos T13 em produção~~ conferidos ~23:16: `/entrar` 200, CSP → `wbvucx…`, HSTS + `nosniff`.
+7. ~~Cabeçalhos T13 em produção~~ conferidos **2026-12-23 ~06:31 America/Sao_Paulo**: `/entrar` 200, CSP → `wbvucx…`, HSTS + `nosniff`.

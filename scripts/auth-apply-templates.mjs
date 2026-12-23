@@ -4,7 +4,7 @@
 //        https://supabase.com/docs/reference/api/v1-update-auth-service-config
 // Uso: npm run auth:apply-templates
 // Precisa de NEXT_PUBLIC_SUPABASE_URL e SUPABASE_ACCESS_TOKEN.
-// Só após Supabase Pro (Free rejeita edição de templates). Não grava token.
+// Free rejeita templates no SMTP padrão: precisa Pro ou SMTP custom (`auth:configure-smtp`). Não grava token.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -83,7 +83,7 @@ async function main() {
   console.log(`Aplicando modelos Auth no projeto ${ref}…`);
   const { status } = await applyAuthTemplates({ token, ref, patch });
   console.log(
-    `HTTP ${status}. Recovery e invite atualizados (após Pro). Conferir Site URL.`,
+    `HTTP ${status}. Recovery e invite atualizados. Conferir Site URL.`,
   );
 }
 

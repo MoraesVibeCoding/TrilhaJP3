@@ -17,6 +17,7 @@
     "db:migrate": "node scripts/db-migrate.mjs",
     "db:restore-project": "node scripts/db-restore-project.mjs",
     "auth:apply-templates": "node scripts/auth-apply-templates.mjs",
+    "auth:configure-smtp": "node scripts/auth-configure-smtp.mjs",
     "storage:orphans": "node scripts/storage.mjs orphans",
     "storage:backup": "node scripts/storage.mjs backup",
     "storage:restore": "node scripts/storage.mjs restore",
@@ -52,5 +53,8 @@
     "typescript": "^5",
     "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^5.0.5"
+  },
+  "overrides": {
+    "parse5": "8.1.1"
   }
 }
