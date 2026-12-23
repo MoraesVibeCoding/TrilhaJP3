@@ -134,7 +134,12 @@ async function seedTasks(
         parent_task_id: task.id,
         title: s.title,
         state: s.done ? "done" : "todo",
-        created_at: new Date(base + j * 1000).toISOString(),
+        // Os passos ordenam por created_at. Sem isto, o stagger no futuro
+        // (base + j s) faz um passo novo, gravado logo após o reset, aparecer
+        // antes do último passo da semente.
+        created_at: new Date(
+          Date.now() - (d.subtasks.length - j) * 1000,
+        ).toISOString(),
         updated_at: at,
       });
     }
